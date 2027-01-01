@@ -1,3 +1,4 @@
+import { base64ToText } from './base64-utils';
 import { ALGORITHM_DESCRIPTIONS, CLAIM_DESCRIPTIONS } from './jwt-constants';
 
 export interface ParsedClaim {
@@ -14,7 +15,7 @@ export interface DecodedJWT {
 
 export function decodeJwt(jwt: string): DecodedJWT | null {
   // 分割JWT的三个部分
-  const parts = jwt.split('.');
+  const parts = jwt.trim().split('.');
   if (parts.length !== 3) {
     return null;
   }
@@ -59,27 +60,8 @@ function parseJSON(str: string): Record<string, unknown> | null {
   }
 }
 
-// Base64 URL解码函数
-function base64UrlDecode(str: string): string | null {
-  try {
-    // 将Base64 URL编码转换为标准Base64编码
-    let base64 = str.replace(/-/g, '+').replace(/_/g, '/');
-
-    // 添加填充
-    while (base64.length % 4) {
-      base64 += '=';
-    }
-
-    // 解码
-    if (typeof atob !== 'undefined') {
-      return atob(base64);
-    } else {
-      // Node.js环境
-      return Buffer.from(base64, 'base64').toString('utf-8');
-    }
-  } catch {
-    return null;
-  }
+function base64UrlDecode(str: string): string {
+  return base64ToText(str, { makeUrlSafe: true });
 }
 
 function parseClaim({ claim, value }: { claim: string; value: unknown }): ParsedClaim {

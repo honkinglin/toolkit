@@ -99,7 +99,7 @@ export default function SqlBeautifyFormatPage() {
   };
 
   return (
-    <ToolLayout title={t('title')} description={t('description')}>
+    <ToolLayout>
       <div className="w-full max-w-6xl space-y-6">
         {/* 配置选项 */}
         <Card>

@@ -1,5 +1,5 @@
 import { useState, useEffect, useMemo } from 'react';
-import { generateSecret, generateTOTP, buildKeyUri } from '@/lib/otp-utils';
+import { generateSecret, generateTOTP, buildKeyUri, validateSecret } from '@/lib/otp-utils';
 
 interface OTPTokens {
   previous: string;
@@ -67,6 +67,9 @@ export function useOTP(): UseOTPResult {
         current: '000000',
         next: '000000',
       };
+    }
+    if (!validateSecret(secret)) {
+      return { previous: '------', current: '------', next: '------' };
     }
     return {
       previous: generateTOTP({ key: secret, now: now - 30000 }),

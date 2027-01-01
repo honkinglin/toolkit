@@ -4,49 +4,32 @@ import {
 } from 'mime-types';
 
 export function textToBase64(text: string, options: { makeUrlSafe?: boolean } = {}) {
-  if (!text) return '';
+  let binary = '';
+  for (const byte of new TextEncoder().encode(text)) binary += String.fromCharCode(byte);
+  const encoded = btoa(binary);
 
-  // 检查文本是否包含无效字符
-  if (!/^[\x00-\xFF]*$/.test(text)) {
-    return '';
+  return options.makeUrlSafe
+    ? encoded.replace(/\+/g, '-').replace(/\//g, '_').replace(/=/g, '')
+    : encoded;
+}
+
+/** Returns null when the input is not Base64, or does not decode to UTF-8 text. */
+function decodeBase64Text(base64: string, makeUrlSafe = false): string | null {
+  try {
+    const standard = makeUrlSafe ? base64.replace(/-/g, '+').replace(/_/g, '/') : base64;
+    const bytes = Uint8Array.from(atob(standard), (char) => char.charCodeAt(0));
+    return new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+  } catch {
+    return null;
   }
-
-  const encoded = btoa(unescape(encodeURIComponent(text)));
-
-  if (options.makeUrlSafe) {
-    return encoded.replace(/\+/g, '-').replace(/\//g, '_').replace(/=/g, '');
-  }
-
-  return encoded;
 }
 
 export function base64ToText(base64: string, options: { makeUrlSafe?: boolean } = {}) {
-  if (!base64) return '';
-
-  try {
-    let normalizedBase64 = base64;
-
-    if (options.makeUrlSafe) {
-      // Convert URL-safe base64 back to standard base64
-      normalizedBase64 = base64.replace(/-/g, '+').replace(/_/g, '/');
-
-      // Add padding if needed
-      while (normalizedBase64.length % 4) {
-        normalizedBase64 += '=';
-      }
-    }
-
-    return decodeURIComponent(escape(atob(normalizedBase64)));
-  } catch {
-    return '';
-  }
+  return decodeBase64Text(base64, options.makeUrlSafe) ?? '';
 }
 
 export function isValidBase64(base64: string, options: { makeUrlSafe?: boolean } = {}) {
-  if (!base64) return true; // Empty string is valid
-
-  const result = base64ToText(base64, options);
-  return result !== '';
+  return decodeBase64Text(base64, options.makeUrlSafe) !== null;
 }
 
 // Common MIME type signatures for base64 detection

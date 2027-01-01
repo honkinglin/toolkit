@@ -1,27 +1,17 @@
-export function convertTextToUnicode(text: string): string {
-  if (!text) return '';
+const ENTITY = /&#(?:x([0-9a-f]+)|(\d+));/gi;
 
-  return text
-    .split('')
-    .map((char) => `&#${char.charCodeAt(0)};`)
-    .join('');
+export function convertTextToUnicode(text: string): string {
+  // Iterating a string yields code points, so emoji stay whole instead of splitting into surrogates.
+  return Array.from(text, (char) => `&#${char.codePointAt(0)};`).join('');
 }
 
 export function convertUnicodeToText(unicodeStr: string): string {
-  if (!unicodeStr) return '';
-
-  return unicodeStr.replace(/&#(\d+);/g, (match, dec) => {
-    const codePoint = parseInt(dec, 10);
-    return String.fromCharCode(codePoint);
+  return unicodeStr.replace(ENTITY, (match, hex, dec) => {
+    const codePoint = hex ? parseInt(hex, 16) : parseInt(dec, 10);
+    return codePoint <= 0x10ffff ? String.fromCodePoint(codePoint) : match;
   });
 }
 
 export function isValidUnicode(unicodeStr: string): boolean {
-  if (!unicodeStr.trim()) return true;
-
-  // Check if the string contains valid unicode entities
-  const unicodePattern = /^(&#\d+;)*$/;
-  const cleanStr = unicodeStr.replace(/\s/g, ''); // Remove whitespace
-
-  return unicodePattern.test(cleanStr) || /^(&#\d+;\s*)*$/.test(unicodeStr); // Allow spaces between entities
+  return /^(\s*&#(x[0-9a-f]+|\d+);\s*)*$/i.test(unicodeStr);
 }

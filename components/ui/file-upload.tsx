@@ -95,7 +95,7 @@ export function FileUpload({
         <div
           className={cn(
             'border-2 border-dashed rounded-lg p-8 text-center transition-colors cursor-pointer',
-            isDragOver ? 'border-primary bg-primary/5' : 'border-gray-300 hover:border-gray-400',
+            isDragOver ? 'border-primary bg-primary/5' : 'border-border hover:border-border',
             disabled && 'opacity-50 cursor-not-allowed'
           )}
           onDragOver={handleDragOver}
@@ -103,10 +103,10 @@ export function FileUpload({
           onDrop={handleDrop}
           onClick={() => !disabled && document.getElementById('file-input')?.click()}
         >
-          <Upload className="mx-auto h-12 w-12 text-gray-400" />
-          <p className="mt-2 text-sm font-medium text-gray-900">{title}</p>
-          {description && <p className="mt-1 text-xs text-gray-500">{description}</p>}
-          <p className="mt-1 text-xs text-gray-500">
+          <Upload className="mx-auto h-12 w-12 text-muted-foreground" />
+          <p className="mt-2 text-sm font-medium text-foreground">{title}</p>
+          {description && <p className="mt-1 text-xs text-muted-foreground">{description}</p>}
+          <p className="mt-1 text-xs text-muted-foreground">
             {maxSize && `Max file size: ${Math.round(maxSize / 1024 / 1024)}MB`}
           </p>
 
@@ -120,16 +120,16 @@ export function FileUpload({
           />
         </div>
       ) : (
-        <div className="border border-gray-300 rounded-lg p-4">
+        <div className="border border-border rounded-lg p-4">
           <div className="flex items-center justify-between">
             <div className="flex-1 min-w-0">
-              <p className="text-sm font-medium text-gray-900 truncate">{selectedFile.name}</p>
-              <p className="text-xs text-gray-500">{formatFileSize(selectedFile.size)}</p>
+              <p className="text-sm font-medium text-foreground truncate">{selectedFile.name}</p>
+              <p className="text-xs text-muted-foreground">{formatFileSize(selectedFile.size)}</p>
             </div>
             {onClear && (
               <button
                 onClick={handleClear}
-                className="ml-3 p-1 text-gray-400 hover:text-gray-600 transition-colors"
+                className="ml-3 p-1 text-muted-foreground hover:text-muted-foreground transition-colors"
                 disabled={disabled}
               >
                 <X className="h-4 w-4" />

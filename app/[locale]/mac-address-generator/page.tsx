@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -24,6 +24,18 @@ interface Separator {
   value: string;
 }
 
+const casesTransformers: CaseTransformer[] = [
+  { label: 'Uppercase', value: (value: string) => value.toUpperCase() },
+  { label: 'Lowercase', value: (value: string) => value.toLowerCase() },
+];
+
+const separators: Separator[] = [
+  { label: ':', value: ':' },
+  { label: '-', value: '-' },
+  { label: '.', value: '.' },
+  { label: 'None', value: '' },
+];
+
 export default function MacAddressGeneratorPage() {
   const t = useTranslations('macAddressGenerator');
 
@@ -38,42 +50,30 @@ export default function MacAddressGeneratorPage() {
     duration: 2000,
   });
 
-  // Case transformers
-  const casesTransformers: CaseTransformer[] = [
-    { label: 'Uppercase', value: (value: string) => value.toUpperCase() },
-    { label: 'Lowercase', value: (value: string) => value.toLowerCase() },
-  ];
-
-  // Separators
-  const separators: Separator[] = [
-    { label: ':', value: ':' },
-    { label: '-', value: '-' },
-    { label: '.', value: '.' },
-    { label: 'None', value: '' },
-  ];
-
   // Validate MAC address prefix
   const prefixValidation = useMemo(() => {
     return macAddressPrefix.trim() === '' || isValidPartialMacAddress(macAddressPrefix);
   }, [macAddressPrefix]);
 
   // Generate MAC addresses with refresh capability
-  const [macAddresses, refreshMacAddresses] = useComputedRefreshable(() => {
-    if (!prefixValidation) {
-      return '';
-    }
+  const [macAddresses, refreshMacAddresses] = useComputedRefreshable(
+    useCallback(() => {
+      if (!prefixValidation) {
+        return '';
+      }
 
-    const caseTransformer = casesTransformers[selectedCaseIndex].value;
-    const ids = times(amount, () =>
-      caseTransformer(
-        generateRandomMacAddress({
-          prefix: macAddressPrefix,
-          separator: selectedSeparator,
-        })
-      )
-    );
-    return ids.join('\n');
-  });
+      const caseTransformer = casesTransformers[selectedCaseIndex].value;
+      const ids = times(amount, () =>
+        caseTransformer(
+          generateRandomMacAddress({
+            prefix: macAddressPrefix,
+            separator: selectedSeparator,
+          })
+        )
+      );
+      return ids.join('\n');
+    }, [prefixValidation, selectedCaseIndex, amount, macAddressPrefix, selectedSeparator])
+  );
 
   // Handle quantity changes
   const handleQuantityChange = (delta: number) => {
@@ -81,7 +81,7 @@ export default function MacAddressGeneratorPage() {
   };
 
   return (
-    <ToolLayout title={t('title')} description={t('description')}>
+    <ToolLayout>
       <div className="space-y-6 w-full">
         {/* Configuration Section */}
         <Card>

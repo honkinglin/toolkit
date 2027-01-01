@@ -22,14 +22,14 @@ export default function MathEvaluatorPage() {
   }, [expression]);
 
   return (
-    <ToolLayout title={t('title')} description={t('description')}>
+    <ToolLayout>
       <div className="space-y-6">
         <div className="space-y-2">
           <Textarea
             value={expression}
             onChange={(e) => setExpression(e.target.value)}
             placeholder={t('placeholder')}
-            className="font-mono min-h-[100px] w-[400px]"
+            className="font-mono min-h-[100px] w-full"
             autoFocus
           />
         </div>

@@ -1,106 +1,93 @@
 {
   "home": {
-    "title": "开发者工具集合",
-    "subtitle": "为开发者和技术人员提供的实用工具集合",
-    "description": "包含加密解密、数据转换、代码生成等多种实用工具",
-    "featuredTools": "特色工具",
-    "searchPlaceholder": "搜索工具...",
+    "title": "在浏览器里完成的开发者工具",
+    "subtitle": "{count} 个编码、格式化、生成与调试工具。粘贴的内容只在你的设备上处理。",
+    "featuredTools": "常用工具",
+    "favorites": "我的收藏",
+    "searchPlaceholder": "搜索工具",
+    "noToolsFound": "没有找到与“{query}”匹配的工具",
+    "noToolsHint": "换个更短的关键词，或按分类浏览。",
+    "clearSearch": "清除搜索",
     "allCategories": "全部",
-    "searchResults": "搜索结果",
-    "noToolsFound": "未找到匹配的工具",
-    "stats": {
-      "totalTools": "总工具数",
-      "categories": "工具分类",
-      "freeToUse": "免费使用",
-      "available": "随时可用"
-    },
-    "badges": {
-      "recommended": "推荐",
-      "addToFavorites": "添加收藏",
-      "removeFromFavorites": "取消收藏"
-    },
     "categories": {
-      "crypto": "加密工具",
+      "crypto": "加密与安全",
       "generator": "生成器",
-      "converter": "转换器",
-      "format": "格式转换",
-      "web": "Web工具",
-      "utility": "实用工具",
-      "media": "媒体工具",
-      "network": "网络工具",
-      "math": "数学工具",
-      "measurement": "测量工具",
-      "text": "文本工具",
-      "data": "数据工具"
+      "converter": "编码与转换",
+      "format": "数据格式",
+      "text": "文本处理",
+      "web": "Web 与开发",
+      "network": "网络",
+      "design": "设计与图像",
+      "math": "计算与时间"
     },
     "tools": {
       "token-generator": {
-        "title": "Token 生成器",
-        "description": "使用您想要的字符，大写或小写字母，数字和/或符号生成随机字符串。"
+        "title": "令牌生成器",
+        "description": "用自选的大小写字母、数字和符号生成安全的随机字符串。"
       },
       "hash-text": {
-        "title": "Hash 文本",
-        "description": "使用所需的函数哈希文本字符串：MD5、SHA1、SHA256、SHA224、SHA512..."
+        "title": "文本哈希",
+        "description": "计算文本的 MD5、SHA1、SHA256、SHA512 等哈希值。"
       },
       "bcrypt": {
-        "title": "Bcrypt",
-        "description": "使用bcrypt对文本字符串进行哈希和比较。Bcrypt是一个基于Blowfish密码的密码哈希函数..."
+        "title": "Bcrypt 哈希",
+        "description": "用 bcrypt 对密码做哈希，并校验密码与哈希是否匹配。"
       },
       "uuids-generator": {
-        "title": "UUIDs 生成器",
-        "description": "通用唯一标识符（UUID）是一个128位数字，用于标识计算机系统中的信息。"
+        "title": "UUID 生成器",
+        "description": "批量生成 v1、v3、v4、v5 版本的通用唯一标识符。"
       },
       "ulid-generator": {
         "title": "ULID 生成器",
-        "description": "生成随机的通用唯一一词典可排序标识符（ULID）"
+        "description": "生成可按时间排序的唯一标识符（ULID）。"
       },
       "encrypt-decrypt-text": {
         "title": "加密/解密文本",
-        "description": "使用加密算法（如AES、TripleDES、Rabbit或RC4）加密和解密文本明文。"
+        "description": "使用加密算法（如 AES、TripleDES、Rabbit 或 RC4）加密和解密文本明文。"
       },
       "bip39-passphrase-generator": {
-        "title": "BIP39密码生成器",
-        "description": "从现有或随机助记词生成BIP39密码短语，或从密码短语获取助记词。"
+        "title": "BIP39 助记词生成器",
+        "description": "生成 BIP39 助记词，或在助记词与熵之间互相转换。"
       },
       "hmac-generator": {
         "title": "HMAC 生成器",
-        "description": "使用密钥和基于哈希的希希算法计算基于哈希的消息身份验证代码（HMAC）。"
+        "description": "用密钥和哈希算法计算消息认证码（HMAC）。"
       },
       "rsa-key-pair-generator": {
-        "title": "RSA密钥对生成器",
-        "description": "生成新的随机RSA私钥和公钥pem证书。"
+        "title": "RSA 密钥对生成器",
+        "description": "生成新的随机 RSA 私钥和公钥 pem 证书。"
       },
       "password-strength-analyzer": {
-        "title": "密码强度分析仪",
-        "description": "使用此密码强度分析器和破解时间估算工具来发现密码的强度。"
+        "title": "密码强度分析",
+        "description": "按字符集和长度估算密码的熵与暴力破解时间。"
       },
       "keycode-info": {
         "title": "键码信息",
-        "description": "通过按下键盘上的任意键来获取JavaScript键码和按键信息。"
+        "description": "通过按下键盘上的任意键来获取 JavaScript 键码和按键信息。"
       },
       "user-agent-parser": {
-        "title": "用户代理分析器",
-        "description": "解析和分析用户代理字符串，提取浏览器、引擎、操作系统、CPU和设备信息。"
+        "title": "User-Agent 解析器",
+        "description": "从 User-Agent 字符串中识别浏览器、引擎、系统、CPU 和设备。"
       },
       "http-status-codes": {
-        "title": "HTTP状态码",
-        "description": "所有HTTP状态的列表对其含义和描述。"
+        "title": "HTTP 状态码",
+        "description": "查询所有 HTTP 状态码的含义。"
       },
       "json-diff": {
-        "title": "JSON差异比较",
-        "description": "比较两个JSON对象并获取它们之间的差异。"
+        "title": "JSON 差异比较",
+        "description": "比较两个 JSON 对象并获取它们之间的差异。"
       },
       "base64-string-encode-decode": {
-        "title": "Base64字符串编码/解码",
-        "description": "编码和解码Base64字符串，支持标准和URL安全编码。"
+        "title": "Base64 字符串编码/解码",
+        "description": "编码和解码 Base64 字符串，支持标准和 URL 安全编码。"
       },
       "base64-file-converter": {
-        "title": "Base64文件转换器",
-        "description": "将文件转换为Base64编码字符串，并将Base64字符串解码回文件。"
+        "title": "Base64 文件转换器",
+        "description": "将文件转换为 Base64 编码字符串，并将 Base64 字符串解码回文件。"
       },
       "basic-auth-generator": {
         "title": "基本认证生成器",
-        "description": "从用户名和密码生成HTTP基本认证头。"
+        "description": "从用户名和密码生成 HTTP 基本认证头。"
       },
       "case-converter": {
         "title": "大小写转换器",
@@ -112,58 +99,58 @@
       },
       "date-time-converter": {
         "title": "日期时间转换器",
-        "description": "在不同的日期和时间格式之间转换，包括Unix时间戳。"
+        "description": "在不同的日期和时间格式之间转换，包括 Unix 时间戳。"
       },
       "device-info": {
         "title": "设备信息",
         "description": "获取有关您的设备、浏览器、屏幕分辨率等信息。"
       },
       "html-entities": {
-        "title": "HTML实体",
-        "description": "编码和解码HTML实体以安全显示HTML中的特殊字符。"
+        "title": "HTML 实体",
+        "description": "编码和解码 HTML 实体以安全显示 HTML 中的特殊字符。"
       },
       "html-wysiwyg-editor": {
-        "title": "HTML可视化编辑器",
-        "description": "用于创建和编辑HTML内容的富文本编辑器，具有可视化界面。"
+        "title": "HTML 可视化编辑器",
+        "description": "用于创建和编辑 HTML 内容的富文本编辑器，具有可视化界面。"
       },
       "integer-base-converter": {
         "title": "整数进制转换器",
         "description": "在不同进制之间转换数字：二进制、八进制、十进制、十六进制。"
       },
       "json-to-toml": {
-        "title": "JSON转TOML",
-        "description": "将JSON数据转换为TOML（Tom的明显、最小语言）格式。"
+        "title": "JSON 转 TOML",
+        "description": "将 JSON 数据转换为 TOML 格式。"
       },
       "json-to-xml": {
-        "title": "JSON转XML",
-        "description": "将JSON数据转换为具有适当结构和格式的XML格式。"
+        "title": "JSON 转 XML",
+        "description": "将 JSON 数据转换为具有适当结构和格式的 XML 格式。"
       },
       "json-to-yaml": {
-        "title": "JSON转YAML",
-        "description": "将JSON数据转换为具有适当缩进和结构的YAML格式。"
+        "title": "JSON 转 YAML",
+        "description": "将 JSON 数据转换为具有适当缩进和结构的 YAML 格式。"
       },
       "jwt-parser": {
-        "title": "JWT解析器",
-        "description": "解析和解码JSON Web令牌（JWT）以查看头部、有效载荷和签名。"
+        "title": "JWT 解析器",
+        "description": "解析和解码 JSON Web 令牌（JWT）以查看头部、有效载荷和签名。"
       },
       "list-converter": {
         "title": "列表转换器",
         "description": "在不同的列表格式之间转换：数组、逗号分隔、换行分隔。"
       },
       "markdown-to-html": {
-        "title": "Markdown转HTML",
-        "description": "将Markdown文本转换为HTML，支持语法高亮和格式化。"
+        "title": "Markdown 转 HTML",
+        "description": "将 Markdown 文本转换为 HTML，并可打印为 PDF。"
       },
       "mime-types": {
-        "title": "MIME类型",
-        "description": "查找文件扩展名的MIME类型以及MIME类型的文件扩展名。"
+        "title": "MIME 类型",
+        "description": "查找文件扩展名的 MIME 类型以及 MIME 类型的文件扩展名。"
       },
       "open-graph-generator": {
-        "title": "开放图形生成器",
-        "description": "生成开放图形元标签以改善社交媒体分享和SEO。"
+        "title": "Open Graph 生成器",
+        "description": "生成社交分享所需的 Open Graph 元标签。"
       },
       "otp-code-generator": {
-        "title": "OTP代码生成器",
+        "title": "OTP 验证码生成器",
         "description": "生成基于时间的一次性密码（TOTP）代码用于双因素认证。"
       },
       "roman-numeral-converter": {
@@ -171,120 +158,112 @@
         "description": "在阿拉伯数字和罗马数字之间转换。"
       },
       "text-to-ascii-binary": {
-        "title": "文本转ASCII二进制",
-        "description": "将文本转换为ASCII码和二进制表示。"
+        "title": "文本转 ASCII 二进制",
+        "description": "将文本转换为 ASCII 码和二进制表示。"
       },
       "text-to-nato-alphabet": {
         "title": "文本转北约字母表",
         "description": "将文本转换为北约语音字母表以进行清晰的通信。"
       },
       "text-to-unicode": {
-        "title": "文本转Unicode",
-        "description": "将文本转换为Unicode码点和转义序列。"
+        "title": "文本转 Unicode",
+        "description": "将文本转换为 Unicode 码点和转义序列。"
       },
       "toml-to-json": {
-        "title": "TOML转JSON",
-        "description": "将TOML（Tom的明显、最小语言）数据转换为JSON格式。"
+        "title": "TOML 转 JSON",
+        "description": "将 TOML 数据转换为 JSON 格式。"
       },
       "toml-to-yaml": {
-        "title": "TOML转YAML",
-        "description": "将TOML数据转换为具有适当结构的YAML格式。"
+        "title": "TOML 转 YAML",
+        "description": "将 TOML 数据转换为具有适当结构的 YAML 格式。"
       },
       "url-encoder-decoder": {
-        "title": "URL编码器/解码器",
-        "description": "编码和解码URL和URL组件以安全传输。"
+        "title": "URL 编码器/解码器",
+        "description": "编码和解码 URL 和 URL 组件以安全传输。"
       },
       "url-parser": {
-        "title": "URL解析器",
-        "description": "解析URL并提取组件：协议、主机、路径、查询参数。"
+        "title": "URL 解析器",
+        "description": "解析 URL 并提取组件：协议、主机、路径、查询参数。"
       },
       "xml-to-json": {
-        "title": "XML转JSON",
-        "description": "将XML数据转换为具有适当结构保留的JSON格式。"
+        "title": "XML 转 JSON",
+        "description": "将 XML 数据转换为具有适当结构保留的 JSON 格式。"
       },
       "yaml-to-json": {
-        "title": "YAML转JSON",
-        "description": "将YAML数据转换为JSON格式，具有验证和错误检查。"
+        "title": "YAML 转 JSON",
+        "description": "将 YAML 数据转换为 JSON 格式，具有验证和错误检查。"
       },
       "yaml-to-toml": {
-        "title": "YAML转TOML",
-        "description": "将YAML数据转换为具有适当语法转换的TOML格式。"
+        "title": "YAML 转 TOML",
+        "description": "将 YAML 数据转换为具有适当语法转换的 TOML 格式。"
       },
       "qr-code-generator": {
         "title": "二维码生成器",
-        "description": "为文本、URL和其他数据生成二维码，具有可自定义选项。"
+        "description": "为文本、URL 和其他数据生成二维码，具有可自定义选项。"
       },
       "wifi-qr-code-generator": {
-        "title": "WiFi二维码生成器",
-        "description": "为WiFi网络凭据生成二维码，便于共享。"
+        "title": "WiFi 二维码生成器",
+        "description": "为 WiFi 网络凭据生成二维码，便于共享。"
       },
       "svg-placeholder-generator": {
-        "title": "SVG占位符生成器",
-        "description": "生成可自定义的SVG占位符图像，具有各种尺寸和颜色。"
-      },
-      "camera-recorder": {
-        "title": "摄像机记录器",
-        "description": "使用设备摄像头录制视频和拍摄照片。"
+        "title": "SVG 占位符生成器",
+        "description": "生成可自定义的 SVG 占位符图像，具有各种尺寸和颜色。"
       },
       "chmod-calculator": {
-        "title": "Chmod计算器",
-        "description": "计算和转换Unix文件权限，支持八进制、符号和可读格式之间的转换。"
+        "title": "Chmod 计算器",
+        "description": "计算和转换 Unix 文件权限，支持八进制、符号和可读格式之间的转换。"
       },
       "crontab-expression-generator": {
-        "title": "Crontab表达式生成器",
-        "description": "生成和验证定时任务的cron表达式，提供可视化界面。"
+        "title": "Crontab 表达式生成器",
+        "description": "生成和验证定时任务的 cron 表达式，提供可视化界面。"
       },
       "ipv4-address-converter": {
-        "title": "IPv4地址转换器",
-        "description": "在不同格式之间转换IPv4地址：十进制、二进制和十六进制。"
+        "title": "IPv4 地址转换器",
+        "description": "在不同格式之间转换 IPv4 地址：十进制、二进制和十六进制。"
       },
       "ipv4-network-calculator": {
-        "title": "IPv4网络计算器",
-        "description": "从IPv4地址和CIDR记法计算网络信息，包括子网详情。"
+        "title": "IPv4 网络计算器",
+        "description": "从 IPv4 地址和 CIDR 记法计算网络信息，包括子网详情。"
       },
       "ipv4-range-expander": {
-        "title": "IPv4范围扩展器",
-        "description": "将IPv4 CIDR记法或范围扩展为单独的IP地址列表。"
+        "title": "IPv4 范围扩展器",
+        "description": "根据起止地址计算能覆盖该范围的 CIDR 网段。"
       },
       "ipv6-ula-generator": {
-        "title": "IPv6 ULA生成器",
-        "description": "生成IPv6唯一本地地址（ULA），支持自定义前缀和设置。"
+        "title": "IPv6 ULA 生成器",
+        "description": "生成 IPv6 唯一本地地址（ULA），支持自定义前缀和设置。"
       },
       "mac-address-generator": {
-        "title": "MAC地址生成器",
-        "description": "生成随机MAC地址，支持自定义厂商前缀和格式。"
+        "title": "MAC 地址生成器",
+        "description": "生成随机 MAC 地址，支持自定义厂商前缀和格式。"
       },
       "mac-address-lookup": {
-        "title": "MAC地址查询",
-        "description": "查询MAC地址的厂商信息和制造商详情。"
+        "title": "MAC 地址查询",
+        "description": "查询 MAC 地址的厂商信息和制造商详情。"
       },
       "json-beautify-format": {
-        "title": "JSON美化格式化",
-        "description": "格式化和美化JSON数据，提供正确的缩进和语法高亮。"
+        "title": "JSON 格式化",
+        "description": "用正确的缩进美化 JSON，可按键名排序。"
       },
       "json-compress": {
-        "title": "JSON压缩",
-        "description": "通过移除空白和格式化来压缩和精简JSON数据。"
+        "title": "JSON 压缩",
+        "description": "通过移除空白和格式化来压缩和精简 JSON 数据。"
       },
       "json-to-csv": {
-        "title": "JSON转CSV",
-        "description": "将JSON数据转换为CSV格式，支持自定义字段映射和选项。"
+        "title": "JSON 转 CSV",
+        "description": "将 JSON 对象数组转换为 CSV。"
       },
       "sql-beautify-format": {
-        "title": "SQL美化格式化",
-        "description": "格式化和美化SQL查询，提供正确的缩进和语法高亮。"
+        "title": "SQL 格式化",
+        "description": "按所选方言格式化 SQL 查询。"
       },
       "math-evaluator": {
-        "title": "数学计算器",
-        "description": "计算复杂的数学表达式，支持各种数学函数和运算。"
+        "title": "数学表达式计算",
+        "description": "计算数学表达式，支持常用函数与单位。"
       },
       "eta-calculator": {
-        "title": "ETA计算器",
+        "title": "ETA 计算器",
         "description": "基于当前进度和速度计算预计到达时间或完成时间。"
-      },
-      "percentage-calculator": {
-        "title": "百分比计算器",
-        "description": "计算百分比、百分比变化和比例关系的工具。"
       },
       "chronometer": {
         "title": "计时器",
@@ -294,44 +273,16 @@
         "title": "温度转换器",
         "description": "在摄氏度、华氏度、开尔文等温度单位之间进行转换。"
       },
-      "benchmark-builder": {
-        "title": "基准生成器",
-        "description": "创建和管理性能基准测试，用于比较不同系统或算法的性能。"
-      },
-      "lorem-ipsum-generator": {
-        "title": "Lorem ipsum生成器",
-        "description": "生成Lorem ipsum占位符文本，支持自定义长度和格式。"
-      },
       "text-statistics": {
         "title": "文本统计",
         "description": "分析文本内容，提供字符数、单词数、行数等详细统计信息。"
       },
-      "emoji-picker": {
-        "title": "Emoji选择器",
-        "description": "浏览和选择Emoji表情符号，支持分类查找和复制功能。"
-      },
-      "string-obfuscator": {
-        "title": "字符串清洁器",
-        "description": "清洁和处理文本字符串，去除特殊字符或进行格式化。"
-      },
-      "text-diff": {
-        "title": "文本比较",
-        "description": "比较两个文本文件或字符串的差异，显示详细的变更信息。"
-      },
-      "numeronym-generator": {
-        "title": "数字名称生成器",
-        "description": "将长单词转换为数字缩写形式（如internationalization → i18n）。"
-      },
-      "ascii-text-drawer": {
-        "title": "ASCII Art文本生成器",
-        "description": "将普通文本转换为ASCII艺术字体，支持多种字体样式。"
-      },
       "phone-parser-formatter": {
-        "title": "电话分析器和格式化程序",
-        "description": "解析和格式化电话号码，支持国际号码格式验证。"
+        "title": "电话号码解析",
+        "description": "解析、校验并格式化各国电话号码。"
       },
       "iban-validator-parser": {
-        "title": "IBAN验证器和解析器",
+        "title": "IBAN 验证器和解析器",
         "description": "验证和解析国际银行账户号码（IBAN），提供详细信息。"
       }
     }

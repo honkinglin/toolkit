@@ -104,7 +104,7 @@ export default function MimeTypesPage() {
   );
 
   return (
-    <ToolLayout title={t('title')} description={t('description')}>
+    <ToolLayout>
       <Card className="w-full h-fit">
         <CardHeader>
           <Label className="text-lg font-semibold">{t('mimeToExtension.title')}</Label>

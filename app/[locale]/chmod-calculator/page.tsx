@@ -105,7 +105,7 @@ export default function ChmodCalculatorPage() {
   };
 
   return (
-    <ToolLayout title={t('title')} description={t('description')}>
+    <ToolLayout>
       <div className="w-full max-w-4xl space-y-6">
         {/* 权限表格 */}
         <Card>

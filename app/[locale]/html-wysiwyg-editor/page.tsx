@@ -1,7 +1,6 @@
 'use client';
 
 import { useState, useCallback } from 'react';
-import { useTranslations } from 'next-intl';
 import { ToolLayout } from '@/components/layout/tool-layout';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { Textarea } from '@/components/ui/textarea';
@@ -12,14 +11,11 @@ import { Editor } from './components';
 import { formatHtml } from './utils/format-html';
 
 export default function HtmlWysiwygEditorPage() {
-  const t = useTranslations('htmlWysiwygEditor');
-
   const [html, setHtml] = useState('<h1>Hey!</h1><p>Welcome to this html wysiwyg editor</p>');
   const [formattedHtml, setFormattedHtml] = useState('');
 
   const { copy } = useCopy({
     source: formattedHtml,
-    successMessage: 'HTML copied to clipboard',
   });
 
   const handleHtmlChange = useCallback(async (newHtml: string) => {
@@ -36,7 +32,7 @@ export default function HtmlWysiwygEditorPage() {
   }, []);
 
   return (
-    <ToolLayout title={t('title')} description={t('description')}>
+    <ToolLayout>
       <div className="space-y-6">
         {/* Editor */}
         <Editor html={html} onHtmlChange={handleHtmlChange} />

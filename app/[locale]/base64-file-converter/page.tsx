@@ -12,7 +12,6 @@ import { useBase64FileConverter } from '@/hooks/use-base64-file-converter';
 import { ToolLayout } from '@/components/layout/tool-layout';
 
 export default function Base64FileConverterPage() {
-  const t = useTranslations('sidebar');
   const b64 = useTranslations('base64FileConverter');
 
   const {
@@ -42,16 +41,12 @@ export default function Base64FileConverterPage() {
 
   const { copy: copyFileBase64 } = useCopy({
     source: fileBase64,
-    successMessage: 'Base64 string copied to the clipboard',
   });
 
   const maxFileSize = 10 * 1024 * 1024; // 10MB
 
   return (
-    <ToolLayout
-      title={t('base64FileConverter')}
-      description="将字符串、文件或图像转换为其 Base64 表示形式并反之亦然。"
-    >
+    <ToolLayout>
       {/* Base64 to File */}
       <Card className="w-full">
         <CardHeader>
@@ -103,7 +98,7 @@ export default function Base64FileConverterPage() {
               <img
                 src={imagePreview}
                 alt="Preview"
-                className="max-w-full max-h-96 object-contain border border-gray-200 rounded"
+                className="max-w-full max-h-96 object-contain border border-border rounded"
               />
             </div>
           )}
@@ -153,7 +148,7 @@ export default function Base64FileConverterPage() {
               readOnly
               placeholder={b64('fileInBase64')}
               rows={8}
-              className="font-mono bg-gray-50 text-xs max-h-[180px]"
+              className="font-mono bg-muted text-xs max-h-[180px]"
             />
           </div>
 

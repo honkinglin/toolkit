@@ -132,40 +132,20 @@
     "copyTextButton": "复制文本到剪贴板"
   },
   "yamlToJson": {
-    "title": "YAML到JSON转换器",
-    "description": "使用此在线转换器将您的YAML转换为JSON",
-    "inputLabel": "您的YAML",
     "inputPlaceholder": "请在此粘贴您的yaml...",
-    "outputLabel": "来自您YAML的JSON",
-    "outputPlaceholder": "您的YAML的JSON表示将显示在这里",
-    "copyButton": "复制JSON"
+    "outputPlaceholder": "您的YAML的JSON表示将显示在这里"
   },
   "yamlToToml": {
-    "title": "YAML到TOML",
-    "description": "解析YAML并将其转换为TOML",
-    "inputLabel": "您的YAML",
     "inputPlaceholder": "请在此粘贴您的YAML...",
-    "outputLabel": "来自您YAML的TOML",
-    "outputPlaceholder": "您的YAML的TOML表示将显示在这里",
-    "copyButton": "复制TOML"
+    "outputPlaceholder": "您的YAML的TOML表示将显示在这里"
   },
   "jsonToYaml": {
-    "title": "JSON到YAML",
-    "description": "在线转换器将JSON转换为YAML",
-    "inputLabel": "您的JSON",
     "inputPlaceholder": "请在此粘贴您的JSON...",
-    "outputLabel": "来自您JSON的YAML",
-    "outputPlaceholder": "您的JSON的YAML表示将显示在这里",
-    "copyButton": "复制YAML"
+    "outputPlaceholder": "您的JSON的YAML表示将显示在这里"
   },
   "jsonToToml": {
-    "title": "JSON到TOML",
-    "description": "解析JSON并将其转换为TOML",
-    "inputLabel": "您的JSON",
     "inputPlaceholder": "请在此粘贴您的JSON...",
-    "outputLabel": "来自您JSON的TOML",
-    "outputPlaceholder": "您的JSON的TOML表示将显示在这里",
-    "copyButton": "复制TOML"
+    "outputPlaceholder": "您的JSON的TOML表示将显示在这里"
   },
   "listConverter": {
     "title": "List转换器",
@@ -191,40 +171,20 @@
     "listSuffix": "列表后缀"
   },
   "tomlToJson": {
-    "title": "TOML到JSON",
-    "description": "解析TOML并将其转换为JSON",
-    "inputLabel": "您的TOML",
     "inputPlaceholder": "请在此粘贴您的TOML...",
-    "outputLabel": "来自您TOML的JSON",
-    "outputPlaceholder": "您的TOML的JSON表示将显示在这里",
-    "copyButton": "复制JSON"
+    "outputPlaceholder": "您的TOML的JSON表示将显示在这里"
   },
   "tomlToYaml": {
-    "title": "TOML到YAML",
-    "description": "解析并将TOML转换为YAML",
-    "inputLabel": "您的TOML",
     "inputPlaceholder": "请在此粘贴您的TOML...",
-    "outputLabel": "来自您TOML的YAML",
-    "outputPlaceholder": "您的TOML的YAML表示将显示在这里",
-    "copyButton": "复制YAML"
+    "outputPlaceholder": "您的TOML的YAML表示将显示在这里"
   },
   "xmlToJson": {
-    "title": "XML到JSON",
-    "description": "将XML转换为JSON",
-    "inputLabel": "您的XML内容",
     "inputPlaceholder": "请在此粘贴您的XML内容...",
-    "outputLabel": "转换后的JSON",
-    "outputPlaceholder": "您的XML的JSON表示将显示在这里",
-    "copyButton": "复制JSON"
+    "outputPlaceholder": "您的XML的JSON表示将显示在这里"
   },
   "jsonToXml": {
-    "title": "JSON到XML",
-    "description": "将JSON转换为XML",
-    "inputLabel": "您的JSON内容",
     "inputPlaceholder": "请在此粘贴您的JSON内容...",
-    "outputLabel": "转换后的XML",
-    "outputPlaceholder": "您的JSON的XML表示将显示在这里",
-    "copyButton": "复制XML"
+    "outputPlaceholder": "您的JSON的XML表示将显示在这里"
   },
   "markdownToHtml": {
     "title": "Markdown到HTML",

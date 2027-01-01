@@ -12,6 +12,7 @@ import { Copy, Info } from 'lucide-react';
 import { ToolLayout } from '@/components/layout/tool-layout';
 import { generateIPv6ULA } from '@/lib/ipv6-ula-generator';
 import { isValidMacAddress } from '@/lib/mac-address-utils';
+import { useHydrated } from '@/hooks/use-hydrated';
 import { useCopyWithTooltip } from '@/hooks/use-copy';
 
 export default function Ipv6UlaGeneratorPage() {
@@ -30,16 +31,18 @@ export default function Ipv6UlaGeneratorPage() {
     return macAddress.trim() === '' || isValidMacAddress(macAddress);
   }, [macAddress]);
 
+  const hydrated = useHydrated();
+
   // Generate ULA sections
   const calculatedSections = useMemo(() => {
-    if (!isValid || macAddress.trim() === '') {
+    if (!hydrated || !isValid || macAddress.trim() === '') {
       return [];
     }
     return generateIPv6ULA(macAddress);
-  }, [macAddress, isValid]);
+  }, [hydrated, macAddress, isValid]);
 
   return (
-    <ToolLayout title={t('title')} description={t('description')}>
+    <ToolLayout>
       <div className="space-y-6 w-full">
         {/* Info Alert */}
         <Alert>

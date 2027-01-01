@@ -16,7 +16,6 @@ import { useDateTimeConverter } from '@/hooks/use-date-time-converter';
 import { ToolLayout } from '@/components/layout/tool-layout';
 
 export default function DateTimeConverterPage() {
-  const t = useTranslations('sidebar');
   const dt = useTranslations('dateTimeConverter');
   const {
     inputDate,
@@ -30,7 +29,7 @@ export default function DateTimeConverterPage() {
   } = useDateTimeConverter();
 
   return (
-    <ToolLayout title={t('dateTimeConverter')} description="将日期和时间转换为各种不同的格式">
+    <ToolLayout>
       <div className="space-y-6 w-full">
         <div className="flex gap-4">
           <Input

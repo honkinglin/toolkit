@@ -75,7 +75,7 @@ export default function WifiQRCodeGeneratorPage() {
   ] as const;
 
   return (
-    <ToolLayout title={t('title')} description={t('description')}>
+    <ToolLayout>
       <Card>
         <CardContent>
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -276,7 +276,7 @@ export default function WifiQRCodeGeneratorPage() {
             {/* Right section - QR Code preview and download */}
             <div className="flex flex-col items-center justify-center space-y-4">
               {isLoading ? (
-                <div className="w-48 h-48 border-2 border-dashed border-gray-300 rounded-lg flex items-center justify-center text-gray-500">
+                <div className="w-48 h-48 border-2 border-dashed border-border rounded-lg flex items-center justify-center text-muted-foreground">
                   <div className="text-center">
                     <div className="animate-spin w-6 h-6 border-2 border-blue-500 border-t-transparent rounded-full mx-auto mb-2"></div>
                     <div className="text-sm">Generating...</div>
@@ -306,7 +306,7 @@ export default function WifiQRCodeGeneratorPage() {
                   </Button>
                 </>
               ) : (
-                <div className="w-48 h-48 border-2 border-dashed border-gray-300 rounded-lg flex items-center justify-center text-gray-500 text-center p-4">
+                <div className="w-48 h-48 border-2 border-dashed border-border rounded-lg flex items-center justify-center text-muted-foreground text-center p-4">
                   <div className="text-sm">{t('noQrCode')}</div>
                 </div>
               )}

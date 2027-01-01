@@ -8,7 +8,7 @@ import {
   HmacSHA384,
   HmacSHA512,
   enc,
-  lib
+  lib,
 } from 'crypto-js';
 
 export const hmacAlgorithms = {
@@ -25,9 +25,9 @@ export const hmacAlgorithms = {
 export type HmacAlgorithm = keyof typeof hmacAlgorithms;
 export type Encoding = keyof typeof enc | 'Bin';
 
-export const algorithmOptions = Object.keys(hmacAlgorithms).map(label => ({
+export const algorithmOptions = Object.keys(hmacAlgorithms).map((label) => ({
   label,
-  value: label as HmacAlgorithm
+  value: label as HmacAlgorithm,
 }));
 
 export const encodingOptions = [
@@ -53,7 +53,7 @@ export const encodingOptions = [
 export function convertHexToBin(hex: string): string {
   return hex
     .split('')
-    .map(char => parseInt(char, 16).toString(2).padStart(4, '0'))
+    .map((char) => parseInt(char, 16).toString(2).padStart(4, '0'))
     .join('');
 }
 
@@ -67,14 +67,14 @@ export function formatWithEncoding(words: lib.WordArray, encoding: Encoding): st
 
 // 生成 HMAC
 export function generateHMAC(
-  plainText: string, 
-  secret: string, 
-  algorithm: HmacAlgorithm, 
+  plainText: string,
+  secret: string,
+  algorithm: HmacAlgorithm,
   encoding: Encoding
 ): string {
   try {
     if (!plainText || !secret) return '';
-    
+
     const hmacResult = hmacAlgorithms[algorithm](plainText, secret);
     return formatWithEncoding(hmacResult, encoding);
   } catch (error) {

@@ -2,7 +2,6 @@
 
 import { useState, useMemo } from 'react';
 import { useTranslations } from 'next-intl';
-import Image from 'next/image';
 import { ToolLayout } from '@/components/layout/tool-layout';
 import { Card, CardContent } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
@@ -43,12 +42,10 @@ export default function SvgPlaceholderGeneratorPage() {
 
   const { copy: copySVG } = useCopy({
     source: svgString,
-    successMessage: 'SVG copied to clipboard',
   });
 
   const { copy: copyBase64 } = useCopy({
     source: base64,
-    successMessage: 'Base64 copied to clipboard',
   });
 
   const downloadSVG = () => {
@@ -64,7 +61,7 @@ export default function SvgPlaceholderGeneratorPage() {
   };
 
   return (
-    <ToolLayout title={t('title')} description={t('description')}>
+    <ToolLayout>
       <Card className="w-full">
         <CardContent className="space-y-6">
           {/* All Controls in 4 columns */}

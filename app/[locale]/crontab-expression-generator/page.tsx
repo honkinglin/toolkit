@@ -49,8 +49,8 @@ interface CronLabels {
 }
 
 export default function CrontabExpressionGeneratorPage() {
-  const t = useTranslations('crontabExpressionGenerator');
   const locale = useLocale();
+  const tc = useTranslations('common');
   const isMobile = useIsMobile();
 
   const [cron, setCron] = useState('40 * * * *');
@@ -94,10 +94,10 @@ export default function CrontabExpressionGeneratorPage() {
       try {
         return cronstrue.toString(cron, cronstrueConfig);
       } catch {
-        return 'Invalid cron expression';
+        return tc('invalidCron');
       }
     }
-    return 'Invalid cron expression';
+    return tc('invalidCron');
   };
 
   const updateConfig = (key: keyof CronstrueConfig, value: boolean) => {
@@ -108,7 +108,7 @@ export default function CrontabExpressionGeneratorPage() {
   };
 
   return (
-    <ToolLayout title={t('title')} description={t('description')}>
+    <ToolLayout>
       <div className="w-full max-w-4xl space-y-6">
         {loading ? (
           <div className="text-center">Loading...</div>

@@ -61,7 +61,7 @@ export default function JsonDiffPage() {
   const showResults = leftJson !== undefined && rightJson !== undefined;
 
   return (
-    <ToolLayout title={t('title')} description={t('description')}>
+    <ToolLayout>
       {/* JSON Input Cards */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 w-full">
         {/* Left JSON Input */}

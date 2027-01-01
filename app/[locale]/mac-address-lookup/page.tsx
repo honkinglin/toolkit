@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -12,13 +12,23 @@ import { ToolLayout } from '@/components/layout/tool-layout';
 import { getVendorValue, isValidMacAddress } from '@/lib/mac-address-utils';
 import { useCopyWithTooltip } from '@/hooks/use-copy';
 
-// Import OUI database
-import db from 'oui-data';
-
 export default function MacAddressLookupPage() {
   const t = useTranslations('macAddressLookup');
+  const tc = useTranslations('common');
 
   const [macAddress, setMacAddress] = useState('20:37:06:12:34:56');
+
+  // The vendor database is over 1 MB, so it loads after the page instead of with it.
+  const [db, setDb] = useState<Record<string, string> | null>(null);
+  useEffect(() => {
+    let cancelled = false;
+    import('oui-data').then((module) => {
+      if (!cancelled) setDb(module.default as Record<string, string>);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   // Use the custom copy hook
   const { handleCopy } = useCopyWithTooltip({
@@ -33,16 +43,16 @@ export default function MacAddressLookupPage() {
 
   // Get vendor details
   const details = useMemo(() => {
-    if (!isValid || macAddress.trim() === '') {
+    if (!db || !isValid || macAddress.trim() === '') {
       return undefined;
     }
 
     const vendorKey = getVendorValue(macAddress);
-    return (db as Record<string, string>)[vendorKey];
-  }, [macAddress, isValid]);
+    return db[vendorKey];
+  }, [db, macAddress, isValid]);
 
   return (
-    <ToolLayout title={t('title')} description={t('description')}>
+    <ToolLayout>
       <div className="space-y-6 w-full">
         {/* Input Section */}
         <Card>
@@ -85,7 +95,7 @@ export default function MacAddressLookupPage() {
                 </div>
               ) : (
                 <div className="text-muted-foreground italic text-center py-8">
-                  {t('unknownVendor')}
+                  {db ? t('unknownVendor') : tc('loading')}
                 </div>
               )}
             </div>

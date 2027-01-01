@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useState } from 'react';
+import { useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 
 interface UseCopyOptions {
@@ -9,19 +10,17 @@ interface UseCopyOptions {
   errorMessage?: string;
 }
 
-export function useCopy({
-  source,
-  successMessage = '已复制到剪贴板',
-  errorMessage = '复制失败',
-}: UseCopyOptions) {
+export function useCopy({ source, successMessage, errorMessage }: UseCopyOptions) {
+  const t = useTranslations('common');
+
   const copy = useCallback(async () => {
     try {
       await navigator.clipboard.writeText(source);
-      toast.success(successMessage);
+      toast.success(successMessage ?? t('copied'));
     } catch {
-      toast.error(errorMessage);
+      toast.error(errorMessage ?? t('copyFailed'));
     }
-  }, [source, successMessage, errorMessage]);
+  }, [source, successMessage, errorMessage, t]);
 
   return { copy };
 }
@@ -55,7 +54,8 @@ interface UseCopyWithTooltipReturn {
 export function useCopyWithTooltip(
   options: UseCopyWithTooltipOptions = {}
 ): UseCopyWithTooltipReturn {
-  const { duration = 2000, successMessage = '已复制到剪贴板', errorMessage = '复制失败' } = options;
+  const t = useTranslations('common');
+  const { duration = 2000, successMessage = t('copied'), errorMessage = t('copyFailed') } = options;
 
   const [copied, setCopied] = useState(false);
   const [tooltipOpen, setTooltipOpen] = useState(false);
@@ -78,8 +78,6 @@ export function useCopyWithTooltip(
         setCopied(false);
         setTooltipOpen(false);
       }, duration);
-
-      console.log('Text copied to clipboard');
     } catch (err) {
       console.error('Failed to copy:', err);
       toast.error(errorMessage);

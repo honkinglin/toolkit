@@ -90,7 +90,7 @@ export default function QRCodeGeneratorPage() {
   };
 
   return (
-    <ToolLayout title={t('title')} description={t('description')}>
+    <ToolLayout>
       <Card>
         <CardContent>
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -206,7 +206,7 @@ export default function QRCodeGeneratorPage() {
                   </Button>
                 </>
               ) : (
-                <div className="w-48 h-48 border-2 border-dashed border-gray-300 rounded-lg flex items-center justify-center text-gray-500">
+                <div className="w-48 h-48 border-2 border-dashed border-border rounded-lg flex items-center justify-center text-muted-foreground">
                   {t('noQrCode')}
                 </div>
               )}

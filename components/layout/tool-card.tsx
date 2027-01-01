@@ -1,82 +1,29 @@
-"use client";
+'use client';
 
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import Link from "next/link";
-import { Heart } from "lucide-react";
-import { useTranslations } from "next-intl";
-import { useFavorites } from "@/contexts/favorites-context";
-import { implementedTools } from "@/lib/tools-data";
+import { FavoriteToggle } from '@/components/layout/favorite-toggle';
+import type { LocalizedTool } from '@/hooks/use-tools';
+import { Link } from '@/i18n/navigation';
 
-export function ToolCard({ tool, featured = false }: { tool: typeof implementedTools[0], featured?: boolean }) {
-  const t = useTranslations('home');
-  const { toggleFavorite, isFavorited } = useFavorites();
+export function ToolCard({ tool }: { tool: LocalizedTool }) {
   const Icon = tool.icon;
-  const favorited = isFavorited(tool.id);
 
-  const handleFavoriteClick = (e: React.MouseEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-    toggleFavorite({
-      id: tool.id,
-      title: t(`tools.${tool.id}.title`),
-      href: tool.href,
-    });
-  };
-  
   return (
-    <Link href={tool.href} className="group">
-      <Card className={`h-full transition-all hover:shadow-lg hover:-translate-y-1 relative ${
-        featured ? 'border-primary/50 bg-primary/5' : ''
-      }`}>
-        {/* 收藏按钮 */}
-        <Button
-          variant="ghost"
-          size="icon"
-          onClick={handleFavoriteClick}
-          className="absolute top-2 right-2 z-10 h-8 w-8 opacity-0 group-hover:opacity-100 transition-opacity"
-          title={favorited ? t('badges.removeFromFavorites') : t('badges.addToFavorites')}
+    <li className="group bg-card hover:border-foreground/25 focus-within:border-ring relative flex gap-3 rounded-lg border p-4 pr-12 transition-colors">
+      <Icon
+        aria-hidden
+        className="text-muted-foreground group-hover:text-foreground mt-0.5 size-5 shrink-0"
+      />
+      <div className="min-w-0">
+        {/* The link covers the card, while the favorite button stays a separate control above it. */}
+        <Link
+          href={`/${tool.id}`}
+          className="font-medium outline-none after:absolute after:inset-0 after:rounded-lg focus-visible:after:ring-2 focus-visible:after:ring-ring"
         >
-          <Heart
-            className={`h-4 w-4 transition-colors ${
-              favorited ? "fill-red-500 text-red-500" : "text-muted-foreground"
-            }`}
-          />
-        </Button>
-
-        <CardHeader className="pb-3">
-          <div className="flex items-start justify-between pr-8">
-            <div className="flex items-center gap-3">
-              <div className={`p-2 rounded-lg ${
-                featured ? 'bg-primary/10' : 'bg-muted'
-              }`}>
-                <span className={`h-5 w-5 ${featured ? 'text-primary' : 'text-muted-foreground'}`}>
-                  <Icon />
-                </span>
-              </div>
-              <div>
-                <CardTitle className="text-lg group-hover:text-primary transition-colors">
-                  {t(`tools.${tool.id}.title`)}
-                </CardTitle>
-                <Badge variant="secondary" className="mt-1">
-                  {t(`categories.${tool.category}`)}
-                </Badge>
-              </div>
-            </div>
-            {featured && (
-              <Badge variant="default" className="text-xs">
-                {t('badges.recommended')}
-              </Badge>
-            )}
-          </div>
-        </CardHeader>
-        <CardContent>
-          <CardDescription className="text-sm leading-relaxed">
-            {t(`tools.${tool.id}.description`)}
-          </CardDescription>
-        </CardContent>
-      </Card>
-    </Link>
+          {tool.title}
+        </Link>
+        <p className="text-muted-foreground mt-1 line-clamp-2 text-sm">{tool.description}</p>
+      </div>
+      <FavoriteToggle id={tool.id} className="absolute top-2 right-2 z-10" />
+    </li>
   );
 }

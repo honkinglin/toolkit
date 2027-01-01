@@ -164,7 +164,11 @@
   },
   "jwtParser": {
     "title": "JWT 解析器",
-    "description": "解析和解码JSON Web Token (JWT) 并显示其内容。"
+    "description": "解析和解码JSON Web Token (JWT) 并显示其内容。",
+    "tokenLabel": "令牌",
+    "placeholder": "粘贴 JWT",
+    "header": "头部（Header）",
+    "payload": "载荷（Payload）"
   },
   "keycodeInfo": {
     "title": "键码信息",
@@ -325,7 +329,6 @@
   "ipv6UlaGenerator": {
     "title": "IPv6 ULA生成器",
     "description": "根据RFC4193在网络上生成您自己的本地不可路由IP地址。",
-    "infoTitle": "信息",
     "infoDescription": "此工具使用IETF建议的第一种方法，使用当前时间戳加上MAC地址，SHA1哈希，以及低40位来生成您的随机ULA。",
     "inputTitle": "输入",
     "resultTitle": "生成的IPv6 ULA",

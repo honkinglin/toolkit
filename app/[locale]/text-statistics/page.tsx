@@ -28,8 +28,8 @@ export default function TextStatisticsPage() {
   }, [text]);
 
   return (
-    <ToolLayout title={t('title')} description={t('description')}>
-      <Card className="w-3xl">
+    <ToolLayout>
+      <Card className="w-full">
         <CardContent className="p-6">
           <Textarea
             value={text}

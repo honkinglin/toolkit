@@ -62,7 +62,7 @@ export default function ChronometerPage() {
   }, []);
 
   return (
-    <ToolLayout title={t('title')} description={t('description')}>
+    <ToolLayout>
       <div className="flex flex-col items-center space-y-6 max-w-md mx-auto">
         <Card className="w-full">
           <CardContent className="p-8">

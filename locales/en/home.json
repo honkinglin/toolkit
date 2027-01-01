@@ -1,37 +1,24 @@
 {
   "home": {
-    "title": "Developer Toolkit",
-    "subtitle": "A collection of practical tools for developers and technical professionals",
-    "description": "Including encryption/decryption, data conversion, code generation and other practical tools",
-    "featuredTools": "Featured Tools",
-    "searchPlaceholder": "Search tools...",
+    "title": "Developer tools that stay in your browser",
+    "subtitle": "{count} tools for encoding, formatting, generating and debugging. What you paste is processed on your device.",
+    "featuredTools": "Popular",
+    "favorites": "Favorites",
+    "searchPlaceholder": "Search tools",
+    "noToolsFound": "No tools match “{query}”",
+    "noToolsHint": "Try a shorter word, or browse by category.",
+    "clearSearch": "Clear search",
     "allCategories": "All",
-    "searchResults": "Search Results",
-    "noToolsFound": "No matching tools found",
-    "stats": {
-      "totalTools": "Total Tools",
-      "categories": "Categories",
-      "freeToUse": "Free to Use",
-      "available": "Available"
-    },
-    "badges": {
-      "recommended": "Recommended",
-      "addToFavorites": "Add to Favorites",
-      "removeFromFavorites": "Remove from Favorites"
-    },
     "categories": {
-      "crypto": "Cryptography",
+      "crypto": "Crypto & Security",
       "generator": "Generators",
-      "converter": "Converters",
-      "format": "Format Converter",
-      "web": "Web Tools",
-      "utility": "Utilities",
-      "media": "Media & Graphics",
-      "network": "Network Tools",
-      "math": "Math Tools",
-      "measurement": "Measurement Tools",
-      "text": "Text Tools",
-      "data": "Data Tools"
+      "converter": "Encoding & Conversion",
+      "format": "Data Formats",
+      "text": "Text",
+      "web": "Web & Development",
+      "network": "Network",
+      "design": "Design & Images",
+      "math": "Math & Time"
     },
     "tools": {
       "token-generator": {
@@ -47,8 +34,8 @@
         "description": "Hash and compare text strings using bcrypt. Bcrypt is a password hashing function based on the Blowfish cipher..."
       },
       "uuids-generator": {
-        "title": "UUIDs Generator",
-        "description": "A Universally Unique Identifier (UUID) is a 128-bit number used to identify information in computer systems."
+        "title": "UUID Generator",
+        "description": "Generate v1, v3, v4 and v5 universally unique identifiers in bulk."
       },
       "ulid-generator": {
         "title": "ULID Generator",
@@ -222,10 +209,6 @@
         "title": "SVG Placeholder Generator",
         "description": "Generate customizable SVG placeholder images with various sizes and colors."
       },
-      "camera-recorder": {
-        "title": "Camera Recorder",
-        "description": "Record videos and take photos using device camera."
-      },
       "chmod-calculator": {
         "title": "Chmod Calculator",
         "description": "Calculate and convert Unix file permissions between octal, symbolic, and human-readable formats."
@@ -244,7 +227,7 @@
       },
       "ipv4-range-expander": {
         "title": "IPv4 Range Expander",
-        "description": "Expand IPv4 CIDR notation or range into individual IP addresses list."
+        "description": "Find the CIDR block that covers a start and end address."
       },
       "ipv6-ula-generator": {
         "title": "IPv6 ULA Generator",
@@ -268,7 +251,7 @@
       },
       "json-to-csv": {
         "title": "JSON to CSV",
-        "description": "Convert JSON data to CSV format with customizable field mapping and options."
+        "description": "Convert an array of JSON objects to CSV."
       },
       "sql-beautify-format": {
         "title": "SQL Beautify & Format",
@@ -282,10 +265,6 @@
         "title": "ETA Calculator",
         "description": "Calculate estimated time of arrival or completion based on current progress and speed."
       },
-      "percentage-calculator": {
-        "title": "Percentage Calculator",
-        "description": "Calculate percentages, percentage changes, and proportional relationships."
-      },
       "chronometer": {
         "title": "Chronometer",
         "description": "Precise stopwatch and timer tool with support for multiple concurrent timers."
@@ -294,37 +273,9 @@
         "title": "Temperature Converter",
         "description": "Convert between temperature units including Celsius, Fahrenheit, and Kelvin."
       },
-      "benchmark-builder": {
-        "title": "Benchmark Builder",
-        "description": "Create and manage performance benchmarks for comparing system or algorithm performance."
-      },
-      "lorem-ipsum-generator": {
-        "title": "Lorem Ipsum Generator",
-        "description": "Generate Lorem ipsum placeholder text with customizable length and formatting."
-      },
       "text-statistics": {
         "title": "Text Statistics",
         "description": "Analyze text content with detailed statistics including character, word, and line counts."
-      },
-      "emoji-picker": {
-        "title": "Emoji Picker",
-        "description": "Browse and select emoji symbols with category search and copy functionality."
-      },
-      "string-obfuscator": {
-        "title": "String Obfuscator",
-        "description": "Clean and process text strings by removing special characters or applying formatting."
-      },
-      "text-diff": {
-        "title": "Text Diff",
-        "description": "Compare two text files or strings to show detailed differences and changes."
-      },
-      "numeronym-generator": {
-        "title": "Numeronym Generator",
-        "description": "Convert long words to numbered abbreviations (like internationalization → i18n)."
-      },
-      "ascii-text-drawer": {
-        "title": "ASCII Text Drawer",
-        "description": "Convert plain text to ASCII art fonts with support for multiple font styles."
       },
       "phone-parser-formatter": {
         "title": "Phone Parser & Formatter",

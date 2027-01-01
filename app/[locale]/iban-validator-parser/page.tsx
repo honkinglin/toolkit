@@ -102,8 +102,8 @@ export default function IbanValidatorParserPage() {
   };
 
   return (
-    <ToolLayout title={t('title')} description={t('description')}>
-      <div className="space-y-6 max-w-4xl mx-auto">
+    <ToolLayout>
+      <div className="w-full space-y-6 max-w-4xl mx-auto">
         {/* Input Section */}
         <Card>
           <CardContent className="p-6">

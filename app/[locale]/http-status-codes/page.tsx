@@ -68,7 +68,7 @@ export default function HttpStatusCodesPage() {
 
   if (loading) {
     return (
-      <ToolLayout title={t('title')} description={t('description')}>
+      <ToolLayout>
         <div className="flex items-center justify-center h-32">
           <div className="text-muted-foreground">Loading...</div>
         </div>
@@ -77,7 +77,7 @@ export default function HttpStatusCodesPage() {
   }
 
   return (
-    <ToolLayout title={t('title')} description={t('description')}>
+    <ToolLayout>
       <div className="space-y-8 w-full">
         <Input
           value={search}

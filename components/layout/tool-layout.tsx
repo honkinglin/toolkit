@@ -1,61 +1,63 @@
 'use client';
 
-import { Heart } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { useFavorites } from '@/contexts/favorites-context';
-import { usePathname } from 'next/navigation';
+import { useTranslations } from 'next-intl';
+import { FavoriteToggle } from '@/components/layout/favorite-toggle';
+import { Link, usePathname } from '@/i18n/navigation';
+import { getTool, getToolsByCategory } from '@/lib/tools';
 
-export function ToolLayout({
-  title,
-  description,
-  children,
-}: {
-  title: string;
-  description: string;
-  children: React.ReactNode;
-}) {
-  const pathname = usePathname();
-  const { toggleFavorite, isFavorited } = useFavorites();
+const MAX_RELATED = 6;
 
-  // 从路径获取工具 ID
-  const toolId = pathname.split('/').pop() || '';
-  const favorited = isFavorited(toolId);
+/** Frame shared by every tool page. The title and description come from the tool registry. */
+export function ToolLayout({ children }: { children: React.ReactNode }) {
+  const t = useTranslations('home');
+  const tc = useTranslations('common');
+  const tool = getTool(usePathname().slice(1));
+  if (!tool) return <>{children}</>;
 
-  const handleToggleFavorite = () => {
-    toggleFavorite({
-      id: toolId,
-      title: title,
-      href: pathname,
-    });
-  };
+  const siblings = getToolsByCategory(tool.category);
+  const position = siblings.findIndex((item) => item.id === tool.id);
+  // Start after the current tool and wrap, so each tool in a category gets linked from others.
+  const related = [...siblings.slice(position + 1), ...siblings.slice(0, position)].slice(
+    0,
+    MAX_RELATED
+  );
 
   return (
-    <div
-      className="tool-layout max-w-5xl flex flex-col items-center justify-center py-10 px-4 gap-8 m-auto"
-      suppressHydrationWarning
-    >
-      <div className="tool-layout-header text-center relative w-full">
-        <h2 className="text-4xl font-bold">{title}</h2>
-        <p className="text-lg text-gray-500 pt-4" suppressHydrationWarning>
-          {description}
-        </p>
+    <div className="mx-auto w-full max-w-6xl px-4 py-6 md:px-8 md:py-8">
+      <header className="mb-6 flex items-start justify-between gap-4">
+        <div>
+          <h1 className="text-2xl font-semibold tracking-tight text-balance">
+            {t(`tools.${tool.id}.title`)}
+          </h1>
+          <p className="text-muted-foreground mt-1 max-w-2xl">
+            {t(`tools.${tool.id}.description`)}
+          </p>
+        </div>
+        <FavoriteToggle id={tool.id} />
+      </header>
 
-        {/* 收藏按钮 - 右上角 */}
-        <Button
-          variant="ghost"
-          size="icon"
-          onClick={handleToggleFavorite}
-          className="absolute top-0 right-0"
-          title={favorited ? '取消收藏' : '添加收藏'}
-        >
-          <Heart
-            className={`h-5 w-5 transition-colors ${
-              favorited ? 'fill-red-500 text-red-500' : 'text-muted-foreground'
-            }`}
-          />
-        </Button>
-      </div>
-      <div className="tool-layout-body w-full flex flex-col items-center gap-8">{children}</div>
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-6">{children}</div>
+
+      {related.length > 0 && (
+        <nav aria-labelledby="related-tools" className="mt-12 border-t pt-6">
+          <h2 id="related-tools" className="mb-3 text-sm font-medium">
+            {tc('relatedTools')}
+          </h2>
+          <ul className="flex flex-wrap gap-2">
+            {related.map((item) => (
+              <li key={item.id}>
+                <Link
+                  href={`/${item.id}`}
+                  className="hover:bg-accent focus-visible:ring-ring inline-flex items-center gap-2 rounded-md border px-3 py-1.5 text-sm outline-none focus-visible:ring-2"
+                >
+                  <item.icon aria-hidden className="text-muted-foreground size-4" />
+                  {t(`tools.${item.id}.title`)}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
     </div>
   );
 }

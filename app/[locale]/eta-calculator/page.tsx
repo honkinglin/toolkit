@@ -20,6 +20,7 @@ import {
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Calendar } from '@/components/ui/calendar';
 import { ToolLayout } from '@/components/layout/tool-layout';
+import { useHydrated } from '@/hooks/use-hydrated';
 import { formatMsDuration } from '@/lib/eta-calculator';
 import { cn } from '@/lib/utils';
 
@@ -31,7 +32,7 @@ const timeSpanOptions = [
   { label: 'days', value: '86400000' },
 ];
 
-export default function EtaCalculatorPage() {
+function EtaCalculator() {
   const t = useTranslations('math.etaCalculator');
   const locale = useLocale();
 
@@ -67,7 +68,7 @@ export default function EtaCalculatorPage() {
   };
 
   return (
-    <ToolLayout title={t('title')} description={t('description')}>
+    <>
       <div className="space-y-6">
         <div className="text-sm text-muted-foreground text-justify">{t('example')}</div>
 
@@ -250,6 +251,12 @@ export default function EtaCalculatorPage() {
           </Card>
         </div>
       </div>
-    </ToolLayout>
+    </>
   );
+}
+
+export default function EtaCalculatorPage() {
+  // The form starts from the current time, which the prerendered page cannot know.
+  const hydrated = useHydrated();
+  return <ToolLayout>{hydrated && <EtaCalculator />}</ToolLayout>;
 }

@@ -1,36 +1,21 @@
-"use client"
-
-import Image from 'next/image'
-import { useTheme } from 'next-themes'
-import { useState, useEffect } from 'react'
+import Image from 'next/image';
 
 interface LogoProps {
-  width?: number
-  height?: number
-  className?: string
+  width?: number;
+  height?: number;
 }
 
-export function Logo({ width = 32, height = 32, className }: LogoProps) {
-  const { resolvedTheme } = useTheme()
-  const [mounted, setMounted] = useState(false)
-
-  useEffect(() => {
-    setMounted(true)
-  }, [])
-
-  // 在挂载前显示默认 logo
-  const logoSrc = mounted 
-    ? (resolvedTheme === 'dark' ? '/logo-white.svg' : '/logo.svg')
-    : '/logo.svg'
-
+export function Logo({ width = 32, height = 32 }: LogoProps) {
   return (
-    <Image
-      src={logoSrc}
-      alt="Toolkit Logo"
-      width={width}
-      height={height}
-      priority
-      className={className}
-    />
-  )
+    <>
+      <Image src="/logo.svg" alt="" width={width} height={height} className="dark:hidden" />
+      <Image
+        src="/logo-white.svg"
+        alt=""
+        width={width}
+        height={height}
+        className="hidden dark:block"
+      />
+    </>
+  );
 }

@@ -132,40 +132,20 @@
     "copyTextButton": "Copy text to clipboard"
   },
   "yamlToJson": {
-    "title": "YAML to JSON converter",
-    "description": "Convert your YAML to JSON with this online converter",
-    "inputLabel": "Your YAML",
     "inputPlaceholder": "Please paste your yaml here...",
-    "outputLabel": "JSON from your YAML",
-    "outputPlaceholder": "The JSON representation of your YAML will appear here",
-    "copyButton": "Copy JSON"
+    "outputPlaceholder": "The JSON representation of your YAML will appear here"
   },
   "yamlToToml": {
-    "title": "YAML to TOML",
-    "description": "Parse YAML and convert it to TOML",
-    "inputLabel": "Your YAML",
     "inputPlaceholder": "Please paste your YAML here...",
-    "outputLabel": "TOML from your YAML",
-    "outputPlaceholder": "The TOML representation of your YAML will appear here",
-    "copyButton": "Copy TOML"
+    "outputPlaceholder": "The TOML representation of your YAML will appear here"
   },
   "jsonToYaml": {
-    "title": "JSON to YAML",
-    "description": "Online converter to transform JSON to YAML",
-    "inputLabel": "Your JSON",
     "inputPlaceholder": "Please paste your JSON here...",
-    "outputLabel": "YAML from your JSON",
-    "outputPlaceholder": "The YAML representation of your JSON will appear here",
-    "copyButton": "Copy YAML"
+    "outputPlaceholder": "The YAML representation of your JSON will appear here"
   },
   "jsonToToml": {
-    "title": "JSON to TOML",
-    "description": "Parse JSON and convert it to TOML",
-    "inputLabel": "Your JSON",
     "inputPlaceholder": "Please paste your JSON here...",
-    "outputLabel": "TOML from your JSON",
-    "outputPlaceholder": "The TOML representation of your JSON will appear here",
-    "copyButton": "Copy TOML"
+    "outputPlaceholder": "The TOML representation of your JSON will appear here"
   },
   "listConverter": {
     "title": "List Converter",
@@ -191,40 +171,20 @@
     "listSuffix": "List suffix"
   },
   "tomlToJson": {
-    "title": "TOML to JSON",
-    "description": "Parse TOML and convert it to JSON",
-    "inputLabel": "Your TOML",
     "inputPlaceholder": "Please paste your TOML here...",
-    "outputLabel": "JSON from your TOML",
-    "outputPlaceholder": "The JSON representation of your TOML will appear here",
-    "copyButton": "Copy JSON"
+    "outputPlaceholder": "The JSON representation of your TOML will appear here"
   },
   "tomlToYaml": {
-    "title": "TOML to YAML",
-    "description": "Parse and convert TOML to YAML",
-    "inputLabel": "Your TOML",
     "inputPlaceholder": "Please paste your TOML here...",
-    "outputLabel": "YAML from your TOML",
-    "outputPlaceholder": "The YAML representation of your TOML will appear here",
-    "copyButton": "Copy YAML"
+    "outputPlaceholder": "The YAML representation of your TOML will appear here"
   },
   "xmlToJson": {
-    "title": "XML to JSON",
-    "description": "Convert XML to JSON",
-    "inputLabel": "Your XML content",
     "inputPlaceholder": "Please paste your XML content here...",
-    "outputLabel": "Converted JSON",
-    "outputPlaceholder": "The JSON representation of your XML will appear here",
-    "copyButton": "Copy JSON"
+    "outputPlaceholder": "The JSON representation of your XML will appear here"
   },
   "jsonToXml": {
-    "title": "JSON to XML",
-    "description": "Convert JSON to XML",
-    "inputLabel": "Your JSON content",
     "inputPlaceholder": "Please paste your JSON content here...",
-    "outputLabel": "Converted XML",
-    "outputPlaceholder": "The XML representation of your JSON will appear here",
-    "copyButton": "Copy XML"
+    "outputPlaceholder": "The XML representation of your JSON will appear here"
   },
   "markdownToHtml": {
     "title": "Markdown to HTML",

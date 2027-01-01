@@ -134,9 +134,9 @@ export default function PhoneParserFormatterPage() {
   }, [debouncedPhone, defaultCountryCode, isValidInput, t]);
 
   return (
-    <ToolLayout title={t('title')} description={t('description')}>
+    <ToolLayout>
       {/* Input Section */}
-      <Card className="w-2xl">
+      <Card className="w-full">
         <CardContent className="p-6 space-y-6">
           {/* Country Code Selector */}
           <div className="space-y-2">

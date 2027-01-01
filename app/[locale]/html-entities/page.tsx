@@ -77,7 +77,7 @@ export default function HtmlEntitiesPage() {
   };
 
   return (
-    <ToolLayout title={hed('title')} description={hed('description')}>
+    <ToolLayout>
       {/* Escape HTML Entities */}
       <Card className="w-full">
         <CardHeader>

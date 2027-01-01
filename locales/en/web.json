@@ -164,7 +164,11 @@
   },
   "jwtParser": {
     "title": "JWT Parser",
-    "description": "Parse and decode JSON Web Tokens (JWT) and display their content."
+    "description": "Parse and decode JSON Web Tokens (JWT) and display their content.",
+    "tokenLabel": "Token",
+    "placeholder": "Paste a JWT",
+    "header": "Header",
+    "payload": "Payload"
   },
   "keycodeInfo": {
     "title": "Keycode Info",

@@ -105,9 +105,5 @@
     "iteration": "迭代",
     "count": "计数",
     "paddedHex": "填充十六进制"
-  },
-  "cameraRecorder": {
-    "title": "摄像机记录器",
-    "description": "使用设备摄像头录制视频和拍摄照片。"
   }
 }
