@@ -8,6 +8,7 @@ import { Label } from '@/components/ui/label';
 import { Button } from '@/components/ui/button';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { Copy } from 'lucide-react';
+import { CopyLabel } from '@/components/copy-label';
 import { ToolLayout } from '@/components/layout/tool-layout';
 import {
   convertTextToAsciiBinary,
@@ -16,8 +17,8 @@ import {
 } from '@/lib/text-to-ascii-binary';
 
 export default function TextToAsciiBinaryPage() {
-  const t = useTranslations('sidebar');
   const tb = useTranslations('textToAsciiBinary');
+  const tc = useTranslations('common');
 
   const [inputText, setInputText] = useState('');
   const [inputBinary, setInputBinary] = useState('');
@@ -43,9 +44,9 @@ export default function TextToAsciiBinaryPage() {
     const isValid = isValidAsciiBinary(inputBinary);
     return {
       isValid,
-      error: isValid ? '' : 'Binary should be a valid ASCII binary string with multiples of 8 bits',
+      error: isValid ? '' : tc('invalidBinary'),
     };
-  }, [inputBinary]);
+  }, [inputBinary, tc]);
 
   const handleCopy = async (value: string, key: string) => {
     if (!value) return;
@@ -58,8 +59,6 @@ export default function TextToAsciiBinaryPage() {
 
       // Keep tooltip open and show "Copied!" message
       setTooltipOpen((prev) => ({ ...prev, [key]: true }));
-
-      console.log('Copied to clipboard:', value);
     } catch (err) {
       console.error('Failed to copy:', err);
     }
@@ -75,7 +74,7 @@ export default function TextToAsciiBinaryPage() {
   };
 
   return (
-    <ToolLayout title={t('textToAsciiBinary')} description={tb('description')}>
+    <ToolLayout>
       {/* Text to ASCII Binary */}
       <Card className="w-full">
         <CardHeader>
@@ -119,7 +118,7 @@ export default function TextToAsciiBinaryPage() {
                 </Button>
               </TooltipTrigger>
               <TooltipContent>
-                <p>{copiedStates['binary'] ? 'Copied!' : 'Copy binary to clipboard'}</p>
+                <CopyLabel copied={copiedStates['binary']} />
               </TooltipContent>
             </Tooltip>
           </div>
@@ -173,7 +172,7 @@ export default function TextToAsciiBinaryPage() {
                 </Button>
               </TooltipTrigger>
               <TooltipContent>
-                <p>{copiedStates['text'] ? 'Copied!' : 'Copy text to clipboard'}</p>
+                <CopyLabel copied={copiedStates['text']} />
               </TooltipContent>
             </Tooltip>
           </div>

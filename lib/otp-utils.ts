@@ -1,38 +1,49 @@
+import { HmacSHA1, enc } from 'crypto-js';
+import { secureRandomString } from './random';
+
 /**
  * OTP (One-Time Password) utility functions
  */
 
-// TOTP utility functions
+const BASE32_ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+
+/** Authenticator setup pages often show secrets in lowercase, spaced groups. */
+export function normalizeSecret(secret: string): string {
+  return secret.replace(/[\s-]/g, '').replace(/=+$/, '').toUpperCase();
+}
+
+/** 160 bits, the length RFC 4226 recommends. */
 export function generateSecret(): string {
-  const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
-  let result = '';
-  for (let i = 0; i < 16; i++) {
-    result += alphabet.charAt(Math.floor(Math.random() * alphabet.length));
-  }
-  return result;
+  return secureRandomString(32, BASE32_ALPHABET);
 }
 
 export function base32toHex(base32: string): string {
-  const base32Chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+  const bits = Array.from(normalizeSecret(base32), (char) =>
+    Math.max(BASE32_ALPHABET.indexOf(char), 0).toString(2).padStart(5, '0')
+  ).join('');
 
-  const bits = base32
-    .toUpperCase()
-    .replace(/=+$/, '')
-    .split('')
-    .map((value) => base32Chars.indexOf(value).toString(2).padStart(5, '0'))
+  // Trailing bits that do not fill a byte are base32 padding, not key material.
+  return (bits.match(/.{8}/g) ?? [])
+    .map((byte) => parseInt(byte, 2).toString(16).padStart(2, '0'))
     .join('');
-
-  const hex = (bits.match(/.{1,8}/g) ?? [])
-    .map((chunk) => parseInt(chunk, 2).toString(16).padStart(2, '0'))
-    .join('');
-
-  return hex;
 }
 
-export function generateHOTP({ key, counter = 0 }: { key: string; counter?: number }): string {
-  // Simplified HOTP implementation for demo purposes
-  const code = String((counter * 123456 + key.length) % 1000000).padStart(6, '0');
-  return code;
+/** RFC 4226 HOTP with HMAC-SHA-1. */
+export function generateHOTP({
+  key,
+  counter = 0,
+  digits = 6,
+}: {
+  key: string;
+  counter?: number;
+  digits?: number;
+}): string {
+  const message = enc.Hex.parse(counter.toString(16).padStart(16, '0'));
+  const digest = HmacSHA1(message, enc.Hex.parse(base32toHex(key))).toString(enc.Hex);
+
+  const offset = parseInt(digest.slice(-1), 16);
+  const truncated = parseInt(digest.slice(offset * 2, offset * 2 + 8), 16) & 0x7fffffff;
+  return String(truncated % 10 ** digits).padStart(digits, '0');
 }
 
 export function getCounterFromTime({ now, timeStep }: { now: number; timeStep: number }): number {
@@ -54,7 +65,7 @@ export function generateTOTP({
 
 export function buildKeyUri({
   secret,
-  app = 'IT-Tools',
+  app = 'Toolkit',
   account = 'demo-user',
   algorithm = 'SHA1',
   digits = 6,
@@ -69,7 +80,7 @@ export function buildKeyUri({
 }): string {
   const params = new URLSearchParams({
     issuer: app,
-    secret,
+    secret: normalizeSecret(secret),
     algorithm,
     digits: digits.toString(),
     period: period.toString(),
@@ -79,5 +90,5 @@ export function buildKeyUri({
 }
 
 export function validateSecret(secret: string): boolean {
-  return secret !== '' && /^[A-Z234567]+$/.test(secret.toUpperCase());
+  return /^[A-Z2-7]{2,}$/.test(normalizeSecret(secret));
 }

@@ -1,0 +1,27 @@
+{
+  "common": {
+    "copied": "已复制",
+    "copy": "复制",
+    "copyFailed": "复制失败，请手动选中文本复制。",
+    "addFavorite": "添加收藏",
+    "removeFavorite": "取消收藏",
+    "relatedTools": "相关工具",
+    "toggleTheme": "切换浅色或深色主题",
+    "changeLanguage": "切换语言",
+    "sourceCode": "GitHub 源代码",
+    "home": "首页",
+    "notFoundTitle": "页面不存在",
+    "notFoundDescription": "这个地址没有对应的工具。",
+    "backHome": "浏览全部工具",
+    "clear": "清空",
+    "swap": "交换方向",
+    "loading": "加载中…",
+    "searchHint": "用方向键选择，按回车打开",
+    "conversionFailed": "无法转换这段 {format}。",
+    "invalidBase64": "不是有效的 Base64 文本。",
+    "invalidUnicode": "请输入 Unicode 实体，例如 &#72;&#105;",
+    "invalidBinary": "请输入由 8 位一组、能组成有效 UTF-8 文本的二进制。",
+    "invalidJwt": "不是有效的 JWT。",
+    "invalidCron": "不是有效的 cron 表达式。"
+  }
+}

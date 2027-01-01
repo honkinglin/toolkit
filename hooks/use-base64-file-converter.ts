@@ -1,4 +1,5 @@
 import { useState, useCallback } from 'react';
+import { useTranslations } from 'next-intl';
 import {
   fileToBase64,
   downloadBase64AsFile,
@@ -8,6 +9,7 @@ import {
 } from '@/lib/base64-utils';
 
 export function useBase64FileConverter() {
+  const t = useTranslations('common');
   // Base64 to file states
   const [fileName, setFileName] = useState('file');
   const [fileExtension, setFileExtension] = useState('');
@@ -21,7 +23,7 @@ export function useBase64FileConverter() {
   // Validation - improved to handle both raw base64 and data URLs
   const base64Validation = {
     isValid: base64Input ? isValidBase64ForFile(base64Input.trim()) : true,
-    error: base64Input && !isValidBase64ForFile(base64Input.trim()) ? 'Invalid Base64 string' : '',
+    error: base64Input && !isValidBase64ForFile(base64Input.trim()) ? t('invalidBase64') : '',
   };
 
   // Helper function to validate base64 for file operations

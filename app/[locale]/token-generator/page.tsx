@@ -48,7 +48,7 @@ export default function TokenGenerator() {
   });
 
   return (
-    <ToolLayout title={t('title')} description={t('description')}>
+    <ToolLayout>
       <Card className="w-full">
         <CardContent className="space-y-6">
           <div className="grid grid-cols-2 gap-4">

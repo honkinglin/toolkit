@@ -8,11 +8,11 @@ import { Label } from '@/components/ui/label';
 import { Button } from '@/components/ui/button';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { Copy, X } from 'lucide-react';
+import { CopyLabel } from '@/components/copy-label';
 import { ToolLayout } from '@/components/layout/tool-layout';
 import { textToNatoAlphabet } from '@/lib/text-to-nato-alphabet';
 
 export default function TextToNatoAlphabetPage() {
-  const t = useTranslations('sidebar');
   const tn = useTranslations('textToNatoAlphabet');
 
   const [input, setInput] = useState('');
@@ -36,8 +36,6 @@ export default function TextToNatoAlphabetPage() {
         setCopied(false);
         setTooltipOpen(false);
       }, 2000);
-
-      console.log('NATO alphabet string copied to clipboard');
     } catch (err) {
       console.error('Failed to copy:', err);
     }
@@ -57,7 +55,7 @@ export default function TextToNatoAlphabetPage() {
   };
 
   return (
-    <ToolLayout title={t('textToNatoAlphabet')} description={tn('description')}>
+    <ToolLayout>
       {/* Input */}
       <Card className="w-full">
         <CardHeader>
@@ -110,7 +108,7 @@ export default function TextToNatoAlphabetPage() {
                 </Button>
               </TooltipTrigger>
               <TooltipContent>
-                <p>{copied ? 'Copied!' : 'Copy NATO string'}</p>
+                <CopyLabel copied={copied} />
               </TooltipContent>
             </Tooltip>
           </div>

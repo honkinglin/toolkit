@@ -7,42 +7,9 @@ import { ToolLayout } from '@/components/layout/tool-layout';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { convertArrayToCsv } from '@/lib/json-to-csv';
 import { useCopy } from '@/hooks/use-copy';
 import { AlertCircle, Copy } from 'lucide-react';
-
-// CSV conversion utilities
-function getHeaders(array: Record<string, unknown>[]): string[] {
-  const headers = new Set<string>();
-  array.forEach((item) => Object.keys(item).forEach((key) => headers.add(key)));
-  return Array.from(headers);
-}
-
-function serializeValue(value: unknown): string {
-  if (value === null) {
-    return 'null';
-  }
-
-  if (value === undefined) {
-    return '';
-  }
-
-  const valueAsString = String(value)
-    .replace(/\n/g, '\\n')
-    .replace(/\r/g, '\\r')
-    .replace(/"/g, '\\"');
-
-  if (valueAsString.includes(',')) {
-    return `"${valueAsString}"`;
-  }
-
-  return valueAsString;
-}
-
-function convertArrayToCsv(array: Record<string, unknown>[]): string {
-  const headers = getHeaders(array);
-  const rows = array.map((item) => headers.map((header) => serializeValue(item[header])));
-  return [headers.join(','), ...rows.map((row) => row.join(','))].join('\n');
-}
 
 export default function JsonToCsvPage() {
   const t = useTranslations('jsonToCsv');
@@ -104,7 +71,7 @@ export default function JsonToCsvPage() {
   };
 
   return (
-    <ToolLayout title={t('title')} description={t('description')}>
+    <ToolLayout>
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 w-full">
         {/* 输入区域 */}
         <Card className="flex flex-col">

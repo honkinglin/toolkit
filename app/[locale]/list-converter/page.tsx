@@ -17,6 +17,7 @@ import {
 } from '@/components/ui/select';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { Copy } from 'lucide-react';
+import { CopyLabel } from '@/components/copy-label';
 import { ToolLayout } from '@/components/layout/tool-layout';
 import { convert } from '@/lib/list-converter';
 import type { ConvertOptions, SortOrder, SortOption } from '@/lib/list-converter.types';
@@ -50,7 +51,6 @@ const defaultConfig: ConvertOptions = {
 };
 
 export default function ListConverterPage() {
-  const t = useTranslations('sidebar');
   const lc = useTranslations('listConverter');
 
   const [inputData, setInputData] = useState('');
@@ -90,7 +90,7 @@ export default function ListConverterPage() {
   };
 
   return (
-    <ToolLayout title={t('listConverter')} description={lc('description')}>
+    <ToolLayout>
       {/* Configuration Card */}
       <Card className="w-full mx-auto">
         <CardContent>
@@ -244,7 +244,7 @@ export default function ListConverterPage() {
                 </Button>
               </TooltipTrigger>
               <TooltipContent>
-                <p>{copied ? 'Copied!' : 'Copy transformed data to clipboard'}</p>
+                <CopyLabel copied={copied} />
               </TooltipContent>
             </Tooltip>
           </div>

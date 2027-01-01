@@ -59,7 +59,7 @@ export default function UrlParserPage() {
   }, [urlParsed]);
 
   return (
-    <ToolLayout title={up('title')} description={up('description')}>
+    <ToolLayout>
       <Card className="w-full">
         <CardHeader>
           <Label className="text-lg font-semibold">{up('cardTitle')}</Label>

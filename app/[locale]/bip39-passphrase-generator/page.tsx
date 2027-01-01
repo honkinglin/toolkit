@@ -141,7 +141,7 @@ export default function BIP39PassphraseGenerator() {
 
   if (!isMounted) {
     return (
-      <ToolLayout title={t('title')} description={t('description')}>
+      <ToolLayout>
         <div className="flex items-center justify-center min-h-[400px]">
           <div className="text-muted-foreground">Loading...</div>
         </div>
@@ -150,7 +150,7 @@ export default function BIP39PassphraseGenerator() {
   }
 
   return (
-    <ToolLayout title={t('title')} description={t('description')}>
+    <ToolLayout>
       <Card className="w-full max-w-4xl mx-auto">
         <CardContent className="space-y-6">
           {/* 语言选择 */}

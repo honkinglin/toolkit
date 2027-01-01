@@ -10,7 +10,6 @@ import { useRomanNumeralConverter } from '@/hooks/use-roman-numeral-converter';
 import { ToolLayout } from '@/components/layout/tool-layout';
 
 export default function RomanNumeralConverterPage() {
-  const t = useTranslations('sidebar');
   const rnc = useTranslations('romanNumeralConverter');
   const {
     inputNumeral,
@@ -25,19 +24,14 @@ export default function RomanNumeralConverterPage() {
 
   const { copy: copyRoman } = useCopy({
     source: outputRoman,
-    successMessage: 'Roman number copied to the clipboard',
   });
 
   const { copy: copyArabic } = useCopy({
     source: String(outputNumeral || ''),
-    successMessage: 'Arabic number copied to the clipboard',
   });
 
   return (
-    <ToolLayout
-      title={t('romanNumeralConverter')}
-      description="将罗马数字转换为数字，并将数字转换为罗马数字。"
-    >
+    <ToolLayout>
       <div className="space-y-6">
         {/* Arabic to Roman */}
         <Card>
@@ -45,7 +39,7 @@ export default function RomanNumeralConverterPage() {
             <CardTitle>{rnc('arabicToRoman')}</CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="flex items-center justify-between gap-4">
+            <div className="flex flex-wrap items-center justify-between gap-4">
               <div className="w-[200px]">
                 <NumberInput
                   value={inputNumeral}
@@ -73,7 +67,7 @@ export default function RomanNumeralConverterPage() {
             <CardTitle>{rnc('romanToArabic')}</CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="flex items-center justify-between gap-4">
+            <div className="flex flex-wrap items-center justify-between gap-4">
               <div className="w-[200px]">
                 <Input
                   value={inputRoman}

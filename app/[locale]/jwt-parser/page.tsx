@@ -14,7 +14,7 @@ const TEST_JWT =
 
 export default function JWTParserPage() {
   const t = useTranslations('jwtParser');
-
+  const tc = useTranslations('common');
   const [rawJwt, setRawJwt] = useState(TEST_JWT);
 
   const decodedResult = useMemo(() => {
@@ -22,33 +22,31 @@ export default function JWTParserPage() {
       return { data: null, error: null };
     }
 
-    const parts = rawJwt.split('.');
-    if (parts.length !== 3) {
-      return { data: null, error: 'Invalid JWT format' };
-    }
-
     const data = decodeJwt(rawJwt);
     if (!data) {
-      return { data: null, error: 'Invalid JWT token' };
+      return { data: null, error: tc('invalidJwt') };
     }
 
     return { data, error: null };
-  }, [rawJwt]);
+  }, [rawJwt, tc]);
 
   const sections = [
-    { key: 'header' as const, title: 'Header' },
-    { key: 'payload' as const, title: 'Payload' },
+    { key: 'header' as const, title: t('header') },
+    { key: 'payload' as const, title: t('payload') },
   ];
 
   return (
-    <ToolLayout title={t('title')} description={t('description')}>
+    <ToolLayout>
       <Card className="w-full">
         <CardHeader>
-          <Label className="text-lg font-semibold">JWT to decode</Label>
+          <Label htmlFor="jwt-input" className="text-lg font-semibold">
+            {t('tokenLabel')}
+          </Label>
         </CardHeader>
         <CardContent>
           <Textarea
-            placeholder="Put your token here..."
+            id="jwt-input"
+            placeholder={t('placeholder')}
             value={rawJwt}
             onChange={(e) => setRawJwt(e.target.value)}
             rows={5}

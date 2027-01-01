@@ -1,0 +1,27 @@
+{
+  "common": {
+    "copied": "Copied",
+    "copy": "Copy",
+    "copyFailed": "Could not copy. Select the text and copy it manually.",
+    "addFavorite": "Add to favorites",
+    "removeFavorite": "Remove from favorites",
+    "relatedTools": "Related tools",
+    "toggleTheme": "Switch between light and dark theme",
+    "changeLanguage": "Change language",
+    "sourceCode": "Source code on GitHub",
+    "home": "Home",
+    "notFoundTitle": "Page not found",
+    "notFoundDescription": "This address does not match any tool.",
+    "backHome": "Browse all tools",
+    "clear": "Clear",
+    "swap": "Swap direction",
+    "loading": "Loading…",
+    "searchHint": "Use the arrow keys to move and Enter to open",
+    "conversionFailed": "Could not convert this {format}.",
+    "invalidBase64": "This is not valid Base64 text.",
+    "invalidUnicode": "Enter Unicode entities such as &#72;&#105;",
+    "invalidBinary": "Enter groups of 8 bits that form valid UTF-8 text.",
+    "invalidJwt": "This is not a valid JWT.",
+    "invalidCron": "This is not a valid cron expression."
+  }
+}

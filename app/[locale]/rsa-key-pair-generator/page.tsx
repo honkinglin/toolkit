@@ -1,31 +1,28 @@
-"use client";
+'use client';
 
-import { useState, useCallback, useEffect } from "react";
-import { ToolLayout } from "@/components/layout/tool-layout";
-import { useTranslations } from "next-intl";
+import { useState, useCallback, useEffect } from 'react';
+import { ToolLayout } from '@/components/layout/tool-layout';
+import { useTranslations } from 'next-intl';
 
-import {
-  Card,
-  CardContent,
-} from "@/components/ui/card";
-import { Label } from "@/components/ui/label";
-import { Button } from "@/components/ui/button";
-import { Textarea } from "@/components/ui/textarea";
-import { RefreshCw, Copy } from "lucide-react";
-import { Alert, AlertDescription } from "@/components/ui/alert";
+import { Card, CardContent } from '@/components/ui/card';
+import { Label } from '@/components/ui/label';
+import { Button } from '@/components/ui/button';
+import { Textarea } from '@/components/ui/textarea';
+import { RefreshCw, Copy } from 'lucide-react';
+import { Alert, AlertDescription } from '@/components/ui/alert';
 
-import { NumberInput } from "@/components/ui/number-input";
-import { useCopy } from "@/hooks/use-copy";
-import { generateKeyPair, validateBits, type RSAKeyPair } from "@/lib/rsa-key-pair-generator";
+import { NumberInput } from '@/components/ui/number-input';
+import { useCopy } from '@/hooks/use-copy';
+import { generateKeyPair, validateBits, type RSAKeyPair } from '@/lib/rsa-key-pair-generator';
 
 export default function RSAKeyPairGenerator() {
-  const t = useTranslations("rsaKeyPairGenerator");
+  const t = useTranslations('rsaKeyPairGenerator');
 
   // 状态管理
   const [bits, setBits] = useState(2048);
   const [keyPair, setKeyPair] = useState<RSAKeyPair>({
     publicKeyPem: '',
-    privateKeyPem: ''
+    privateKeyPem: '',
   });
   const [isGenerating, setIsGenerating] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -34,14 +31,14 @@ export default function RSAKeyPairGenerator() {
   const bitsError = validateBits(bits);
 
   // 复制功能
-  const { copy: copyPublicKey } = useCopy({ 
-    source: keyPair.publicKeyPem, 
-    successMessage: t("publicKeyCopied")
+  const { copy: copyPublicKey } = useCopy({
+    source: keyPair.publicKeyPem,
+    successMessage: t('publicKeyCopied'),
   });
 
-  const { copy: copyPrivateKey } = useCopy({ 
-    source: keyPair.privateKeyPem, 
-    successMessage: t("privateKeyCopied")
+  const { copy: copyPrivateKey } = useCopy({
+    source: keyPair.privateKeyPem,
+    successMessage: t('privateKeyCopied'),
   });
 
   // 生成密钥对
@@ -55,7 +52,7 @@ export default function RSAKeyPairGenerator() {
       const newKeyPair = await generateKeyPair({ bits });
       setKeyPair(newKeyPair);
     } catch (err) {
-      setError(err instanceof Error ? err.message : t("generationError"));
+      setError(err instanceof Error ? err.message : t('generationError'));
       setKeyPair({ publicKeyPem: '', privateKeyPem: '' });
     } finally {
       setIsGenerating(false);
@@ -68,14 +65,14 @@ export default function RSAKeyPairGenerator() {
   }, [generateKeys]);
 
   return (
-    <ToolLayout title={t("title")} description={t("description")}>
+    <ToolLayout>
       <Card className="w-full max-w-4xl mx-auto">
         <CardContent className="space-y-6">
           {/* 控制面板 */}
           <div className="flex flex-col sm:flex-row items-start sm:items-end gap-4 max-w-lg mx-auto">
             {/* 位数输入 */}
             <div className="space-y-2 flex-1">
-              <Label>{t("bits")}</Label>
+              <Label>{t('bits')}</Label>
               <NumberInput
                 value={bits}
                 onChange={setBits}
@@ -84,19 +81,17 @@ export default function RSAKeyPairGenerator() {
                 step={8}
                 disabled={isGenerating}
               />
-              {bitsError && (
-                <p className="text-sm text-red-500">{t("bitsValidation")}</p>
-              )}
+              {bitsError && <p className="text-sm text-red-500">{t('bitsValidation')}</p>}
             </div>
 
             {/* 刷新按钮 */}
-            <Button 
+            <Button
               onClick={generateKeys}
               disabled={isGenerating || !!bitsError}
               className="w-full sm:w-auto"
             >
               <RefreshCw className={`w-4 h-4 mr-2 ${isGenerating ? 'animate-spin' : ''}`} />
-              {isGenerating ? t("generating") : t("refreshKeyPair")}
+              {isGenerating ? t('generating') : t('refreshKeyPair')}
             </Button>
           </div>
 
@@ -110,9 +105,9 @@ export default function RSAKeyPairGenerator() {
           {/* 公钥 */}
           <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <h3 className="text-lg font-semibold">{t("publicKey")}</h3>
-              <Button 
-                variant="outline" 
+              <h3 className="text-lg font-semibold">{t('publicKey')}</h3>
+              <Button
+                variant="outline"
                 size="sm"
                 onClick={copyPublicKey}
                 disabled={!keyPair.publicKeyPem}
@@ -133,9 +128,9 @@ export default function RSAKeyPairGenerator() {
           {/* 私钥 */}
           <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <h3 className="text-lg font-semibold">{t("privateKey")}</h3>
-              <Button 
-                variant="outline" 
+              <h3 className="text-lg font-semibold">{t('privateKey')}</h3>
+              <Button
+                variant="outline"
                 size="sm"
                 onClick={copyPrivateKey}
                 disabled={!keyPair.privateKeyPem}

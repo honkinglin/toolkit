@@ -20,10 +20,10 @@ import { Label } from '@/components/ui/label';
 import { Button } from '@/components/ui/button';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { Copy } from 'lucide-react';
+import { CopyLabel } from '@/components/copy-label';
 import { ToolLayout } from '@/components/layout/tool-layout';
 
 export default function CaseConverterPage() {
-  const t = useTranslations('sidebar');
   const cc = useTranslations('caseConverter');
 
   const [input, setInput] = useState('lorem ipsum dolor sit amet');
@@ -119,8 +119,6 @@ export default function CaseConverterPage() {
 
       // Keep tooltip open and show "Copied!" message
       setTooltipOpen((prev) => ({ ...prev, [key]: true }));
-
-      console.log('Copied to clipboard:', value);
     } catch (err) {
       console.error('Failed to copy:', err);
     }
@@ -136,7 +134,7 @@ export default function CaseConverterPage() {
   };
 
   return (
-    <ToolLayout title={t('caseConverter')} description={cc('description')}>
+    <ToolLayout>
       <TooltipProvider>
         <Card className="w-full">
           <CardContent className="space-y-6 pt-6">
@@ -187,7 +185,7 @@ export default function CaseConverterPage() {
                           </Button>
                         </TooltipTrigger>
                         <TooltipContent>
-                          <p>{isCopied ? 'Copied!' : 'Copy to clipboard'}</p>
+                          <CopyLabel copied={isCopied} />
                         </TooltipContent>
                       </Tooltip>
                     </div>

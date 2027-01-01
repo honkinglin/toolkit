@@ -9,11 +9,11 @@ import { Button } from '@/components/ui/button';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { Copy, X } from 'lucide-react';
 import { useColorPicker } from '@/hooks/use-color-picker';
+import { CopyLabel } from '@/components/copy-label';
 import { ToolLayout } from '@/components/layout/tool-layout';
 import { useState } from 'react';
 
 export default function ColorPickerPage() {
-  const t = useTranslations('sidebar');
   const cp = useTranslations('colorPicker');
 
   const { colorValues, handleInputChange, handleColorPickerChange, getValidation, formats } =
@@ -31,8 +31,6 @@ export default function ColorPickerPage() {
 
       // Keep tooltip open and show "Copied!" message
       setTooltipOpen((prev) => ({ ...prev, [key]: true }));
-
-      console.log('Copied to clipboard:', value);
     } catch (err) {
       console.error('Failed to copy:', err);
     }
@@ -58,7 +56,7 @@ export default function ColorPickerPage() {
   };
 
   return (
-    <ToolLayout title={t('colorPicker')} description={cp('description')}>
+    <ToolLayout>
       <TooltipProvider>
         <Card className="w-full">
           <CardContent className="space-y-6 pt-6">
@@ -117,7 +115,7 @@ export default function ColorPickerPage() {
                           </Button>
                         </TooltipTrigger>
                         <TooltipContent>
-                          <p>{isCopied ? 'Copied!' : 'Copy to clipboard'}</p>
+                          <CopyLabel copied={isCopied} />
                         </TooltipContent>
                       </Tooltip>
                       <Tooltip>

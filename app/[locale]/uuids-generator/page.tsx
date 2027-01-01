@@ -1,43 +1,39 @@
-"use client";
+'use client';
 
-import { useState, useMemo, useCallback } from "react";
-import { ToolLayout } from "@/components/layout/tool-layout";
-import { useTranslations } from "next-intl";
+import { useState, useMemo, useCallback } from 'react';
+import { ToolLayout } from '@/components/layout/tool-layout';
+import { useTranslations } from 'next-intl';
 
-import { Button } from "@/components/ui/button";
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardFooter } from '@/components/ui/card';
+import { Textarea } from '@/components/ui/textarea';
+import { Label } from '@/components/ui/label';
+import { Input } from '@/components/ui/input';
+import { Copy, RefreshCw } from 'lucide-react';
+
+import { ButtonSelect } from '@/components/ui/button-select';
+import { NumberInput } from '@/components/ui/number-input';
+import { useComputedRefreshable } from '@/hooks/use-computed-refreshable';
+import { useCopy } from '@/hooks/use-copy';
 import {
-  Card,
-  CardContent,
-  CardFooter,
-} from "@/components/ui/card";
-import { Textarea } from "@/components/ui/textarea";
-import { Label } from "@/components/ui/label";
-import { Input } from "@/components/ui/input";
-import { Copy, RefreshCw } from "lucide-react";
-
-import { ButtonSelect } from "@/components/ui/button-select";
-import { NumberInput } from "@/components/ui/number-input";
-import { useComputedRefreshable } from "@/hooks/use-computed-refreshable";
-import { useCopy } from "@/hooks/use-copy";
-import { 
-  generateUUIDs, 
+  generateUUIDs,
   isValidUUID,
-  versions, 
+  versions,
   namespaceOptions,
   type UUIDVersion,
   type V35Args,
-  type NamespaceKey
-} from "@/lib/uuid-generator";
+  type NamespaceKey,
+} from '@/lib/uuid-generator';
 
 export default function UUIDsGenerator() {
-  const t = useTranslations("uuidsGenerator");
+  const t = useTranslations('uuidsGenerator');
 
   // 状态管理
-  const [version, setVersion] = useState<UUIDVersion>("v4");
+  const [version, setVersion] = useState<UUIDVersion>('v4');
   const [count, setCount] = useState(1);
   const [v35Args, setV35Args] = useState<V35Args>({
     namespace: namespaceOptions.URL,
-    name: ""
+    name: '',
   });
 
   // 生成 UUID 的计算函数
@@ -50,27 +46,27 @@ export default function UUIDsGenerator() {
   const [uuids, refreshUUIDs] = useComputedRefreshable(computeUUIDs);
 
   // 复制功能
-  const { copy } = useCopy({ 
-    source: uuids, 
-    successMessage: t("uuidsCopied")
+  const { copy } = useCopy({
+    source: uuids,
+    successMessage: t('uuidsCopied'),
   });
 
   // 处理预设命名空间选择
   const handlePresetNamespaceChange = useCallback((namespaceKey: string) => {
     if (namespaceKey in namespaceOptions) {
       const namespaceValue = namespaceOptions[namespaceKey as NamespaceKey];
-      setV35Args(prev => ({ ...prev, namespace: namespaceValue }));
+      setV35Args((prev) => ({ ...prev, namespace: namespaceValue }));
     }
   }, []);
 
   // 处理自定义命名空间输入
   const handleCustomNamespaceChange = useCallback((namespace: string) => {
-    setV35Args(prev => ({ ...prev, namespace }));
+    setV35Args((prev) => ({ ...prev, namespace }));
   }, []);
 
   // 处理名称变化
   const handleNameChange = useCallback((name: string) => {
-    setV35Args(prev => ({ ...prev, name }));
+    setV35Args((prev) => ({ ...prev, name }));
   }, []);
 
   // 检查命名空间是否有效
@@ -88,29 +84,19 @@ export default function UUIDsGenerator() {
   const showV35Args = version === 'v3' || version === 'v5';
 
   return (
-    <ToolLayout title={t("title")} description={t("description")}>
+    <ToolLayout>
       <Card className="w-full">
         <CardContent className="space-y-6">
           {/* UUID Version Select */}
           <div className="space-y-2">
-            <Label>{t("uuidVersion")}</Label>
-            <ButtonSelect
-              value={version}
-              onChange={setVersion}
-              options={versions}
-            />
+            <Label>{t('uuidVersion')}</Label>
+            <ButtonSelect value={version} onChange={setVersion} options={versions} />
           </div>
 
           {/* Quantity Input */}
           <div className="space-y-2">
-            <Label>{t("quantity")}</Label>
-            <NumberInput
-              value={count}
-              onChange={setCount}
-              min={1}
-              max={50}
-              className="w-fit"
-            />
+            <Label>{t('quantity')}</Label>
+            <NumberInput value={count} onChange={setCount} min={1} max={50} className="w-fit" />
           </div>
 
           {/* V3/V5 Arguments */}
@@ -118,7 +104,7 @@ export default function UUIDsGenerator() {
             <div className="space-y-4">
               {/* Namespace Preset Buttons */}
               <div className="space-y-2">
-                <Label>{t("namespace")}</Label>
+                <Label>{t('namespace')}</Label>
                 <ButtonSelect
                   value={currentNamespaceKey}
                   onChange={handlePresetNamespaceChange}
@@ -131,22 +117,20 @@ export default function UUIDsGenerator() {
                 <Input
                   value={v35Args.namespace}
                   onChange={(e) => handleCustomNamespaceChange(e.target.value)}
-                  placeholder={t("namespacePlaceholder")}
+                  placeholder={t('namespacePlaceholder')}
                   className={`font-mono ${!isNamespaceValid ? 'border-red-500' : ''}`}
                 />
-                {!isNamespaceValid && (
-                  <p className="text-sm text-red-500">{t("invalidUuid")}</p>
-                )}
+                {!isNamespaceValid && <p className="text-sm text-red-500">{t('invalidUuid')}</p>}
               </div>
 
               {/* Name Input */}
               <div className="space-y-2">
-                <Label htmlFor="name-input">{t("name")}</Label>
+                <Label htmlFor="name-input">{t('name')}</Label>
                 <Input
                   id="name-input"
                   value={v35Args.name}
                   onChange={(e) => handleNameChange(e.target.value)}
-                  placeholder={t("namePlaceholder")}
+                  placeholder={t('namePlaceholder')}
                 />
               </div>
             </div>
@@ -154,12 +138,12 @@ export default function UUIDsGenerator() {
 
           {/* Generated UUIDs */}
           <div className="space-y-2">
-            <Label>{t("uuidPlaceholder")}</Label>
+            <Label>{t('uuidPlaceholder')}</Label>
             <Textarea
               value={uuids}
               readOnly
               className="min-h-[100px] font-mono text-sm text-center"
-              placeholder={t("uuidPlaceholder")}
+              placeholder={t('uuidPlaceholder')}
             />
           </div>
         </CardContent>
@@ -167,11 +151,11 @@ export default function UUIDsGenerator() {
         <CardFooter className="flex gap-2">
           <Button onClick={copy} variant="outline" className="flex-1">
             <Copy className="w-4 h-4 mr-2" />
-            {t("copy")}
+            {t('copy')}
           </Button>
           <Button onClick={refreshUUIDs} className="flex-1">
             <RefreshCw className="w-4 h-4 mr-2" />
-            {t("refresh")}
+            {t('refresh')}
           </Button>
         </CardFooter>
       </Card>

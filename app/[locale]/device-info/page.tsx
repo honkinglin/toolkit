@@ -54,7 +54,7 @@ export default function DeviceInfoPage() {
 
   if (!mounted) {
     return (
-      <ToolLayout title={di('title')} description={di('description')}>
+      <ToolLayout>
         <div className="text-center py-8">Loading device information...</div>
       </ToolLayout>
     );
@@ -114,7 +114,7 @@ export default function DeviceInfoPage() {
   ];
 
   return (
-    <ToolLayout title={di('title')} description={di('description')}>
+    <ToolLayout>
       <div className="space-y-6">
         {sections.map(({ name, information }) => (
           <Card key={name} className="w-full">

@@ -49,7 +49,7 @@ export default function BasicAuthGeneratorPage() {
   };
 
   return (
-    <ToolLayout title={bag('title')} description={bag('description')}>
+    <ToolLayout>
       <Card className="w-full">
         <CardHeader>
           <Label className="text-lg font-semibold">{bag('cardTitle')}</Label>

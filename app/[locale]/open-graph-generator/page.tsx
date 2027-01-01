@@ -205,7 +205,7 @@ export default function OpenGraphGeneratorPage() {
   };
 
   return (
-    <ToolLayout title={ogg('title')} description={ogg('description')}>
+    <ToolLayout>
       {/* Combined Form Section */}
       <Card className="w-full">
         <CardContent className="p-6">

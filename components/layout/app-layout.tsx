@@ -1,63 +1,41 @@
-import { AppSidebar } from "@/components/layout/app-sidebar"
-import { LanguageSwitcher } from "@/components/layout/language-switcher"
-import { ThemeSwitch } from "@/components/layout/theme-switch"
-import { Separator } from "@/components/ui/separator"
-import { Button } from "@/components/ui/button"
-import {
-  SidebarInset,
-  SidebarProvider,
-  SidebarTrigger,
-} from "@/components/ui/sidebar"
-import { Github } from "lucide-react"
+import { Github } from 'lucide-react';
+import { useTranslations } from 'next-intl';
+import { AppSidebar } from '@/components/layout/app-sidebar';
+import { CommandPalette } from '@/components/layout/command-palette';
+import { LanguageSwitcher } from '@/components/layout/language-switcher';
+import { ThemeSwitch } from '@/components/layout/theme-switch';
+import { Button } from '@/components/ui/button';
+import { SidebarInset, SidebarProvider, SidebarTrigger } from '@/components/ui/sidebar';
 
 export default function AppLayout({ children }: React.PropsWithChildren) {
+  const t = useTranslations('common');
+
   return (
     <SidebarProvider>
       <AppSidebar />
-      <SidebarInset>
-        <header className="flex h-16 shrink-0 items-center gap-2 border-b px-4">
+      {/* SidebarInset renders the page's <main>. */}
+      <SidebarInset className="min-w-0">
+        <header className="bg-background sticky top-0 z-20 flex h-14 shrink-0 items-center gap-2 border-b px-4">
           <SidebarTrigger className="-ml-1" />
-          <Separator
-            orientation="vertical"
-            className="mr-2 data-[orientation=vertical]:h-4"
-          />
-          
-          {/* 左侧可以添加其他内容，比如面包屑导航 */}
-          <div className="flex-1">
-            {/* 这里可以添加页面标题或面包屑 */}
-          </div>
-          
-          {/* 右侧按钮组 */}
-          <div className="ml-auto flex items-center gap-2">
-            
-            {/* 主题切换 */}
+          <CommandPalette />
+          <div className="ml-auto flex items-center gap-1">
             <ThemeSwitch />
-
-            {/* 语言切换 */}
             <LanguageSwitcher />
-
-            {/* GitHub 链接 */}
-            <Button
-              variant="ghost"
-              size="sm"
-              asChild
-            >
+            <Button variant="ghost" size="icon" asChild>
               <a
                 href="https://github.com/honkinglin/toolkit"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2"
+                aria-label={t('sourceCode')}
+                title={t('sourceCode')}
               >
-                <Github className="h-4 w-4" />
+                <Github className="size-4" />
               </a>
             </Button>
           </div>
         </header>
-        
-        <main className="flex-1 overflow-auto">
-          {children}
-        </main>
+        {children}
       </SidebarInset>
     </SidebarProvider>
-  )
+  );
 }

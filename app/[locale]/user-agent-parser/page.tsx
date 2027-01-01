@@ -123,7 +123,7 @@ export default function UserAgentParserPage() {
   }
 
   return (
-    <ToolLayout title={t('title')} description={t('description')}>
+    <ToolLayout>
       <div className="space-y-4">
         <div className="space-y-2">
           <Label htmlFor="user-agent">{t('userAgentStringLabel')}</Label>

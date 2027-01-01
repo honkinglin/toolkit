@@ -1,7 +1,7 @@
 import { v1, v3, v4, v5, NIL } from 'uuid';
 
 export const versions = ['NIL', 'v1', 'v3', 'v4', 'v5'] as const;
-export type UUIDVersion = typeof versions[number];
+export type UUIDVersion = (typeof versions)[number];
 
 export const namespaceOptions = {
   DNS: '6ba7b810-9dad-11d1-80b4-00c04fd430c8',
@@ -19,17 +19,12 @@ export interface V35Args {
 
 export function generateUUIDs(version: UUIDVersion, count: number, v35Args?: V35Args): string[] {
   try {
-    return Array.from({ length: count }, (_, index) => {
+    return Array.from({ length: count }, () => {
       switch (version) {
         case 'NIL':
           return NIL;
         case 'v1':
-          return v1({
-            clockseq: index,
-            msecs: Date.now(),
-            nsecs: Math.floor(Math.random() * 10000),
-            node: new Uint8Array(Array.from({ length: 6 }, () => Math.floor(Math.random() * 256))),
-          });
+          return v1();
         case 'v3':
           return v35Args && v35Args.name ? v3(v35Args.name, v35Args.namespace) : '';
         case 'v4':
@@ -39,7 +34,7 @@ export function generateUUIDs(version: UUIDVersion, count: number, v35Args?: V35
         default:
           return '';
       }
-    }).filter(uuid => uuid !== ''); // 过滤掉空字符串
+    }).filter((uuid) => uuid !== ''); // 过滤掉空字符串
   } catch {
     return [];
   }
@@ -49,5 +44,7 @@ export function isValidUUID(value: string): boolean {
   if (value === NIL) {
     return true;
   }
-  return Boolean(value.match(/^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/));
+  return Boolean(
+    value.match(/^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/)
+  );
 }

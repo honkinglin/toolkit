@@ -1,3 +1,5 @@
+import { secureRandomString } from './random';
+
 interface CreateTokenOptions {
   length: number;
   withUppercase: boolean;
@@ -28,10 +30,5 @@ export function createToken({
     return ''; // 返回空字符串而不是抛出异常
   }
 
-  let result = '';
-  for (let i = 0; i < length; i++) {
-    result += charset.charAt(Math.floor(Math.random() * charset.length));
-  }
-
-  return result;
+  return secureRandomString(length, charset);
 }

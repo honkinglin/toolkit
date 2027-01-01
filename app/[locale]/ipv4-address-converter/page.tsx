@@ -63,7 +63,7 @@ export default function Ipv4AddressConverterPage() {
   }, [rawIpAddress, isValid]);
 
   return (
-    <ToolLayout title={t('title')} description={t('description')}>
+    <ToolLayout>
       <div className="space-y-6 w-full">
         {/* Input Section */}
         <Card>

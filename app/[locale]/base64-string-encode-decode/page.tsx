@@ -11,7 +11,6 @@ import { useBase64StringConverter } from '@/hooks/use-base64-string-converter';
 import { ToolLayout } from '@/components/layout/tool-layout';
 
 export default function Base64StringConverterPage() {
-  const t = useTranslations('sidebar');
   const b64 = useTranslations('base64StringConverter');
   const {
     textInput,
@@ -29,19 +28,14 @@ export default function Base64StringConverterPage() {
 
   const { copy: copyBase64 } = useCopy({
     source: base64Output,
-    successMessage: 'Base64 string copied to the clipboard',
   });
 
   const { copy: copyText } = useCopy({
     source: textOutput,
-    successMessage: 'String copied to the clipboard',
   });
 
   return (
-    <ToolLayout
-      title={t('base64StringEncodeDecode')}
-      description="将字符串编码和解码为其 Base64 格式表示形式即可。"
-    >
+    <ToolLayout>
       {/* String to Base64 */}
       <Card className="w-full">
         <CardHeader>
@@ -78,7 +72,7 @@ export default function Base64StringConverterPage() {
               readOnly
               placeholder={b64('base64OutputPlaceholder')}
               rows={5}
-              className="font-mono bg-gray-50"
+              className="font-mono bg-muted"
             />
           </div>
 
@@ -128,7 +122,7 @@ export default function Base64StringConverterPage() {
               readOnly
               placeholder={b64('decodedPlaceholder')}
               rows={5}
-              className="font-mono bg-gray-50"
+              className="font-mono bg-muted"
             />
           </div>
 

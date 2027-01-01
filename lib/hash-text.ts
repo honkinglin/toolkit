@@ -26,7 +26,7 @@ export const encodingOptions = [
 export function convertHexToBin(hex: string): string {
   return hex
     .split('')
-    .map(char => parseInt(char, 16).toString(2).padStart(4, '0'))
+    .map((char) => parseInt(char, 16).toString(2).padStart(4, '0'))
     .join('');
 }
 
@@ -34,7 +34,7 @@ export function formatWithEncoding(words: CryptoJS.lib.WordArray, encoding: Enco
   if (encoding === 'Bin') {
     return convertHexToBin(words.toString(CryptoJS.enc.Hex));
   }
-  
+
   return words.toString(CryptoJS.enc[encoding]);
 }
 

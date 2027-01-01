@@ -9,12 +9,12 @@ import { Button } from '@/components/ui/button';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { Copy, Printer } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
+import { CopyLabel } from '@/components/copy-label';
 import { ToolLayout } from '@/components/layout/tool-layout';
 import { convertMarkdownToHtml, printHtmlAsPdf } from '@/lib/markdown-to-html';
 import { useCopyWithTooltip } from '@/hooks/use-copy';
 
 export default function MarkdownToHtmlPage() {
-  const t = useTranslations('sidebar');
   const mh = useTranslations('markdownToHtml');
 
   const [inputMarkdown, setInputMarkdown] = useState('');
@@ -44,7 +44,7 @@ export default function MarkdownToHtmlPage() {
   };
 
   return (
-    <ToolLayout title={t('markdownToHtml')} description={mh('description')}>
+    <ToolLayout>
       <Card className="w-full">
         <CardHeader>
           <Label className="text-lg font-semibold">{mh('inputLabel')}</Label>
@@ -90,7 +90,7 @@ export default function MarkdownToHtmlPage() {
                 </Button>
               </TooltipTrigger>
               <TooltipContent>
-                <p>{copied ? 'Copied!' : 'Copy HTML to clipboard'}</p>
+                <CopyLabel copied={copied} />
               </TooltipContent>
             </Tooltip>
 

@@ -169,8 +169,8 @@ export default function TemperatureConverterPage() {
   };
 
   return (
-    <ToolLayout title={t('title')} description={t('description')}>
-      <div className="space-y-4 max-w-2xl mx-auto">
+    <ToolLayout>
+      <div className="w-full space-y-4 max-w-2xl mx-auto">
         {(Object.entries(units) as [TemperatureScale, TemperatureUnit][]).map(([scale, unit]) => (
           <div key={scale} className="flex items-center gap-2">
             <Label className="w-24 text-sm font-medium">{t(`scales.${unit.titleKey}`)}</Label>

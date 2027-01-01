@@ -82,7 +82,7 @@ export default function UrlEncoderDecoderPage() {
   };
 
   return (
-    <ToolLayout title={t('title')} description={t('description')}>
+    <ToolLayout>
       {/* Encode Section */}
       <Card className="w-full">
         <CardHeader>

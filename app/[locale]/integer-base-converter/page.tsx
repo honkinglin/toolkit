@@ -12,7 +12,6 @@ import { useIntegerBaseConverter } from '@/hooks/use-integer-base-converter';
 import { ToolLayout } from '@/components/layout/tool-layout';
 
 export default function IntegerBaseConverterPage() {
-  const t = useTranslations('sidebar');
   const ibc = useTranslations('integerBaseConverter');
   const {
     input,
@@ -27,10 +26,7 @@ export default function IntegerBaseConverterPage() {
   } = useIntegerBaseConverter();
 
   return (
-    <ToolLayout
-      title={t('integerBaseConverter')}
-      description="在不同的基数（十进制、十六进制、二进制、八进制、base64...）之间转换数字"
-    >
+    <ToolLayout>
       <Card className="w-full">
         <CardContent className="space-y-6 p-6">
           {/* Input number */}

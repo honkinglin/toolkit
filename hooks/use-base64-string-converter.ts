@@ -1,7 +1,9 @@
 import { useState, useMemo } from 'react';
+import { useTranslations } from 'next-intl';
 import { textToBase64, base64ToText, isValidBase64 } from '@/lib/base64-utils';
 
 export function useBase64StringConverter() {
+  const t = useTranslations('common');
   const [textInput, setTextInput] = useState('');
   const [base64Input, setBase64Input] = useState('');
   const [encodeUrlSafe, setEncodeUrlSafe] = useState(false);
@@ -31,9 +33,9 @@ export function useBase64StringConverter() {
     const isValid = isValidBase64(base64Input.trim(), { makeUrlSafe: decodeUrlSafe });
     return {
       isValid,
-      error: isValid ? null : 'Invalid base64 string',
+      error: isValid ? null : t('invalidBase64'),
     };
-  }, [base64Input, decodeUrlSafe]);
+  }, [base64Input, decodeUrlSafe, t]);
 
   return {
     textInput,

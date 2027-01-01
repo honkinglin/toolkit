@@ -8,12 +8,13 @@ import { Label } from '@/components/ui/label';
 import { Button } from '@/components/ui/button';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { Copy } from 'lucide-react';
+import { CopyLabel } from '@/components/copy-label';
 import { ToolLayout } from '@/components/layout/tool-layout';
 import { convertTextToUnicode, convertUnicodeToText, isValidUnicode } from '@/lib/text-to-unicode';
 
 export default function TextToUnicodePage() {
-  const t = useTranslations('sidebar');
   const tu = useTranslations('textToUnicode');
+  const tc = useTranslations('common');
 
   const [inputText, setInputText] = useState('');
   const [inputUnicode, setInputUnicode] = useState('');
@@ -39,11 +40,9 @@ export default function TextToUnicodePage() {
     const isValid = isValidUnicode(inputUnicode);
     return {
       isValid,
-      error: isValid
-        ? ''
-        : 'Please enter valid Unicode entities (e.g., &#72;&#101;&#108;&#108;&#111;)',
+      error: isValid ? '' : tc('invalidUnicode'),
     };
-  }, [inputUnicode]);
+  }, [inputUnicode, tc]);
 
   const handleCopy = async (value: string, key: string) => {
     if (!value) return;
@@ -56,8 +55,6 @@ export default function TextToUnicodePage() {
 
       // Keep tooltip open and show "Copied!" message
       setTooltipOpen((prev) => ({ ...prev, [key]: true }));
-
-      console.log('Copied to clipboard:', value);
     } catch (err) {
       console.error('Failed to copy:', err);
     }
@@ -73,7 +70,7 @@ export default function TextToUnicodePage() {
   };
 
   return (
-    <ToolLayout title={t('textToUnicode')} description={tu('description')}>
+    <ToolLayout>
       {/* Text to Unicode */}
       <Card className="w-full">
         <CardHeader>
@@ -117,7 +114,7 @@ export default function TextToUnicodePage() {
                 </Button>
               </TooltipTrigger>
               <TooltipContent>
-                <p>{copiedStates['unicode'] ? 'Copied!' : 'Copy unicode to clipboard'}</p>
+                <CopyLabel copied={copiedStates['unicode']} />
               </TooltipContent>
             </Tooltip>
           </div>
@@ -171,7 +168,7 @@ export default function TextToUnicodePage() {
                 </Button>
               </TooltipTrigger>
               <TooltipContent>
-                <p>{copiedStates['text'] ? 'Copied!' : 'Copy text to clipboard'}</p>
+                <CopyLabel copied={copiedStates['text']} />
               </TooltipContent>
             </Tooltip>
           </div>

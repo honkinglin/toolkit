@@ -18,7 +18,7 @@ export function QRCodeDisplay({ keyUri }: QRCodeDisplayProps) {
         {qrCodeData && !isLoading ? (
           <Image src={qrCodeData} alt="QR Code" width={192} height={192} className="w-48 h-48" />
         ) : (
-          <div className="w-48 h-48 flex items-center justify-center text-gray-400">
+          <div className="w-48 h-48 flex items-center justify-center text-muted-foreground">
             {otp('generatingQR')}
           </div>
         )}

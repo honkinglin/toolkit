@@ -25,7 +25,7 @@ export default function OtpCodeGeneratorPage() {
   } = useOTP();
 
   return (
-    <ToolLayout title={otp('title')} description={otp('description')}>
+    <ToolLayout>
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 w-full">
         {/* Main TOTP Section */}
         <Card className="w-full">
